@@ -3,18 +3,25 @@
 import { levels } from '@/lib/content/levels';
 import { LevelCard } from '@/components/shared/LevelCard';
 import { Hero } from '@/components/shared/Hero';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
+
+function subscribe(update: () => void) {
+  window.addEventListener('storage', update);
+  return () => window.removeEventListener('storage', update);
+}
+
+function readProgress() {
+  try { return localStorage.getItem('completedLevels') || '[]'; }
+  catch { return '[]'; }
+}
 
 export default function LevelsPage() {
-  const [completedLevels, setCompletedLevels] = useState<number[]>([]);
-
-  useEffect(() => {
-    // Load completed levels from localStorage
-    const stored = localStorage.getItem('completedLevels');
-    if (stored) {
-      setCompletedLevels(JSON.parse(stored));
-    }
-  }, []);
+  const saved = useSyncExternalStore(subscribe, readProgress, () => '[]');
+  let completedLevels: number[] = [];
+  try {
+    const ids = JSON.parse(saved);
+    if (Array.isArray(ids)) completedLevels = ids;
+  } catch { /* An unreadable save leaves the lessons accessible. */ }
 
   return (
     <div className="min-h-screen">

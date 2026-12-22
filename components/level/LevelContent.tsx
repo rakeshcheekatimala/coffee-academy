@@ -4,7 +4,6 @@ import { ContentSection, ComparisonData, DiagramData, InteractiveData } from '@/
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Infographic } from '@/components/shared/Infographic';
 import { TastingWheel } from '@/components/shared/TastingWheel';
-import { GrindSizeVisual } from '@/components/shared/GrindSizeVisual';
 import { motion } from 'framer-motion';
 
 interface LevelContentProps {

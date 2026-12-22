@@ -13,7 +13,7 @@ export function SiteFooter() {
     <footer className="global-footer">
       <div className="page-shell global-footer-inner">
         <div className="global-footer-intro">
-          <Link className="footer-brand" href="/" aria-label="Coffee Academy home">
+          <Link prefetch={false} className="footer-brand" href="/" aria-label="Coffee Academy home">
             <span className="brand-mark" aria-hidden="true" />
             <span>COFFEE / ACADEMY</span>
           </Link>
@@ -21,7 +21,7 @@ export function SiteFooter() {
         </div>
         <nav aria-label="Footer navigation">
           {footerLinks.map((link, index) => (
-            <Link key={link.href} href={link.href}>
+            <Link prefetch={false} key={link.href} href={link.href}>
               <span>0{index + 1}</span>{link.label}
             </Link>
           ))}

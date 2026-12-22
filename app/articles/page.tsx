@@ -71,6 +71,7 @@ export default function ArticlesPage() {
           <div className="relative max-w-xl mx-auto">
             <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
             <Input
+              aria-label="Search articles"
               placeholder="Search articles by title, topic, or tag..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -78,6 +79,7 @@ export default function ArticlesPage() {
             />
             {searchQuery && (
               <button
+                aria-label="Clear search"
                 onClick={() => setSearchQuery('')}
                 className="absolute right-4 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
               >
@@ -115,7 +117,7 @@ export default function ArticlesPage() {
               <span className="text-sm text-muted-foreground">
                 {filteredArticles.length} article{filteredArticles.length !== 1 ? 's' : ''} found
               </span>
-              <Button variant="ghost" size="sm" onClick={clearFilters} className="text-amber-600">
+              <Button variant="ghost" size="sm" onClick={clearFilters} className="text-[var(--pine)]">
                 Clear filters
               </Button>
             </div>
@@ -132,7 +134,7 @@ export default function ArticlesPage() {
             <h2 className="text-2xl font-bold text-coffee-dark mb-2">
               {categoryLabels[selectedCategory]}
             </h2>
-            <p className="text-coffee-medium/70">{categoryDescriptions[selectedCategory]}</p>
+            <p className="text-[var(--ink-soft)]">{categoryDescriptions[selectedCategory]}</p>
           </motion.div>
         )}
 
@@ -172,7 +174,7 @@ export default function ArticlesPage() {
           >
             <div className="text-6xl mb-4">📚</div>
             <h3 className="text-xl font-semibold text-coffee-dark mb-2">No articles found</h3>
-            <p className="text-coffee-medium/70 mb-6">
+            <p className="text-[var(--ink-soft)] mb-6">
               Try adjusting your search or filter criteria
             </p>
             <Button onClick={clearFilters} variant="outline">
@@ -202,10 +204,10 @@ export default function ArticlesPage() {
                     <h3 className="text-lg font-semibold text-coffee-dark mb-2 group-hover:text-amber-700 transition-colors">
                       {categoryLabels[category]}
                     </h3>
-                    <p className="text-sm text-coffee-medium/70 mb-3">
+                    <p className="text-sm text-[var(--ink-soft)] mb-3">
                       {categoryDescriptions[category]}
                     </p>
-                    <span className="text-xs text-amber-600 font-medium">
+                    <span className="text-xs text-[var(--pine)] font-medium">
                       {categoryArticles.length} article{categoryArticles.length !== 1 ? 's' : ''}
                     </span>
                   </motion.button>

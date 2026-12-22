@@ -1,202 +1,105 @@
-'use client';
-
-import { notFound } from 'next/navigation';
-import { use, useEffect } from 'react';
-import { getRecipe } from '@/lib/content/recipes';
-import { StepIndicator } from '@/components/shared/StepIndicator';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, Clock, Users, Coffee, UtensilsCrossed } from 'lucide-react';
 import Link from 'next/link';
-import { Separator } from '@/components/ui/separator';
-import { trackRecipeView } from '@/lib/utils/analytics';
+import { notFound } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
+import { recipes, getRecipe } from '@/lib/content/recipes';
+import { stages } from '@/lib/content/stages';
+import { Guide } from '@/components/brew/Guide';
 
-interface RecipePageProps {
-  params: Promise<{ recipeId: string }>;
+type Props = { params: Promise<{ recipeId: string }> };
+export const generateStaticParams = () => recipes.map(({ id }) => ({ recipeId: id }));
+export async function generateMetadata({ params }: Props) {
+  const recipe = getRecipe((await params).recipeId);
+  if (!recipe) return {};
+  return {
+    title: recipe.title + ' brew guide | Coffee Academy',
+    description: recipe.description,
+    alternates: process.env.SITE_URL
+      ? { canonical: new URL('/recipes/' + recipe.id, process.env.SITE_URL) }
+      : undefined,
+  };
 }
 
-export default function RecipePage({ params }: RecipePageProps) {
-  const { recipeId } = use(params);
-  const recipe = getRecipe(recipeId);
-
-  useEffect(() => {
-    if (recipe) {
-      trackRecipeView(recipe.id, recipe.title, recipe.category);
-    }
-  }, [recipe]);
-
-  if (!recipe) {
-    notFound();
-  }
-
+export default async function RecipePage({ params }: Props) {
+  const recipe = getRecipe((await params).recipeId);
+  if (!recipe) notFound();
+  const { id, title, description, steps, tools, tips, ingredients, category, servings } = recipe;
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Recipe',
+    name: title,
+    description,
+    recipeYield: servings + ' serving' + (servings === 1 ? '' : 's'),
+    recipeIngredient: ingredients.map((item) => [item.amount, item.unit, item.name].join(' ')),
+    recipeInstructions: steps.map((s, i) => ({
+      '@type': 'HowToStep',
+      name: stages[id][i],
+      text: s.instruction,
+    })),
+  };
   return (
-    <div className="min-h-screen bg-background">
-      <div className="detail-shell">
-        {/* Header */}
-        <Button asChild variant="ghost" size="sm" className="mb-6">
-          <Link href="/recipes">
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Recipes
-          </Link>
-        </Button>
-
-        {/* Recipe Title */}
-        <div className="detail-intro">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">{recipe.title}</h1>
-          <p className="text-xl text-muted-foreground mb-6">{recipe.description}</p>
-
-          {/* Recipe Info Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-            <Card>
-              <CardContent className="pt-6">
-                <div className="flex items-center gap-3">
-                  <Clock className="h-5 w-5 text-amber-600" />
-                  <div>
-                    <p className="text-sm text-muted-foreground">Time</p>
-                    <p className="font-semibold">{recipe.time}</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent className="pt-6">
-                <div className="flex items-center gap-3">
-                  <Users className="h-5 w-5 text-amber-600" />
-                  <div>
-                    <p className="text-sm text-muted-foreground">Servings</p>
-                    <p className="font-semibold">{recipe.servings}</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent className="pt-6">
-                <div className="flex items-center gap-3">
-                  <Coffee className="h-5 w-5 text-amber-600" />
-                  <div>
-                    <p className="text-sm text-muted-foreground">Difficulty</p>
-                    <p className="font-semibold capitalize">{recipe.difficulty}</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent className="pt-6">
-                <div className="flex items-center gap-3">
-                  <UtensilsCrossed className="h-5 w-5 text-amber-600" />
-                  <div>
-                    <p className="text-sm text-muted-foreground">Grind Size</p>
-                    <p className="font-semibold capitalize">{recipe.grindSize}</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+    <main className="brew-shell">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
+      />
+      <Link prefetch={false} className="brew-back" href="/recipes">
+        <ArrowLeft size={16} /> All recipes
+      </Link>
+      <div className="brew-heading">
+        <div>
+          <span className="brew-tag">
+            {category} · {recipe.time} · Serves {servings}
+          </span>
+          <h1>{title}</h1>
         </div>
-
-        {/* Ingredients Section */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          <div className="md:col-span-2">
-            <Card className="mb-8">
-              <CardHeader>
-                <CardTitle>Ingredients</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-3">
-                  {recipe.ingredients.map((ingredient, index) => (
-                    <li key={index} className="flex items-start gap-3">
-                      <div className="h-6 w-6 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <span className="text-xs font-semibold text-amber-700">{index + 1}</span>
-                      </div>
-                      <div>
-                        <p className="font-semibold">{ingredient.name}</p>
-                        <p className="text-sm text-muted-foreground">{ingredient.amount} {ingredient.unit}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-
-            {/* Tools Section */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Tools You&apos;ll Need</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {recipe.tools.map((tool, index) => (
-                    <Badge key={index} variant="outline" className="justify-start p-2 h-auto">
-                      {tool}
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Quick Reference */}
-          <div>
-            <Card className="sticky top-4">
-              <CardHeader>
-                <CardTitle className="text-lg">Quick Reference</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div>
-                  <p className="text-sm text-muted-foreground mb-2">Coffee Amount</p>
-                  <p className="font-bold text-lg">{recipe.coffeeAmount}</p>
-                </div>
-                <Separator />
-                <div>
-                  <p className="text-sm text-muted-foreground mb-2">Water Amount</p>
-                  <p className="font-bold text-lg">{recipe.waterAmount}</p>
-                </div>
-                <Separator />
-                <div>
-                  <p className="text-sm text-muted-foreground mb-2">Temperature</p>
-                  <p className="font-bold text-lg">{recipe.waterTemp}</p>
-                </div>
-                <Separator />
-                <div>
-                  <p className="text-sm text-muted-foreground mb-2">Brew Time</p>
-                  <p className="font-bold text-lg">{recipe.brewTime}</p>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-
-        {/* Steps Section */}
-        <Card className="mb-12">
-          <CardHeader>
-            <CardTitle>Step-by-Step Instructions</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <StepIndicator steps={recipe.steps} />
-          </CardContent>
-        </Card>
-
-        {/* Tips Section */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Pro Tips</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-3">
-              {recipe.tips.map((tip, index) => (
-                <li key={index} className="flex gap-3">
-                  <span className="text-amber-600 font-bold flex-shrink-0">💡</span>
-                  <span className="text-muted-foreground">{tip}</span>
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
+        <p>{description}</p>
       </div>
-    </div>
+      <dl className="brew-stats">
+        {[
+          ['Coffee', recipe.coffeeAmount],
+          [
+            id === 'espresso' ? 'Yield' : 'Liquid',
+            recipe.waterAmount === 'N/A' ? 'See ingredients' : recipe.waterAmount,
+          ],
+          ['Temperature', recipe.waterTemp],
+          ['Grind', recipe.grindSize.replace('-', ' ')],
+          ['Brew time', recipe.brewTime],
+        ].map(([label, val]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{val}</dd>
+          </div>
+        ))}
+      </dl>
+      <details className="supplies">
+        <summary>Gather your supplies</summary>
+        <div>
+          <ul>
+            {ingredients.map((item) => (
+              <li key={item.name}>
+                {item.name} · {item.amount} {item.unit}
+              </li>
+            ))}
+          </ul>
+          <ul>
+            {tools.map((tool) => (
+              <li key={tool}>{tool}</li>
+            ))}
+          </ul>
+        </div>
+      </details>
+      <Guide key={id} id={id} title={title} category={category} steps={steps} labels={stages[id]} />
+      <aside className="brew-tips">
+        <h2>For your next cup</h2>
+        <ul>
+          {tips.map((tip) => (
+            <li key={tip}>{tip}</li>
+          ))}
+        </ul>
+        <Link prefetch={false} href="/recipes">
+          Find another recipe →
+        </Link>
+      </aside>
+    </main>
   );
 }

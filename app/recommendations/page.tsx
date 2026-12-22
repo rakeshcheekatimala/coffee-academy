@@ -1,16 +1,14 @@
 'use client';
 
-import { useState } from 'react';
-import { getAllRecommendations, getBeginnerRecommendations, getRecommendationsByRoast } from '@/lib/content/recommendations';
+import { getBeginnerRecommendations, getRecommendationsByRoast } from '@/lib/content/recommendations';
 import { Hero } from '@/components/shared/Hero';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { motion } from 'framer-motion';
-import { Coffee, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 
 export default function RecommendationsPage() {
-  const allRecommendations = getAllRecommendations();
   const beginnerRecs = getBeginnerRecommendations();
   const lightRoasts = getRecommendationsByRoast('light');
   const mediumRoasts = getRecommendationsByRoast('medium');

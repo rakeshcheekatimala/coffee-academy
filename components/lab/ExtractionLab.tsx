@@ -91,7 +91,7 @@ export function ExtractionLab() {
               <ExtractionScene settings={settings} metrics={metrics} />
             </div>
             <div className="lab-scene-caption">
-              <span>Live extraction model</span>
+              <span>Illustrative model · simulated scores</span>
               <span className="lab-live-status">
                 <span aria-hidden="true" />
                 Responds in real time

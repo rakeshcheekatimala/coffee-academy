@@ -660,7 +660,7 @@
 
 .curriculum-number {
   padding-top: 5px;
-  color: var(--brand-accent);
+  color: var(--pine);
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-size: 10px;
 }
@@ -829,7 +829,7 @@
 
 .library-list > a > span {
   padding-top: 3px;
-  color: var(--brand-accent);
+  color: var(--pine);
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-size: 9px;
 }
@@ -1282,7 +1282,7 @@
   font-size: 12px;
 }
 
-.featured-brew-hero h1 {
+.featured-brew-hero h2 {
   max-width: 720px;
   margin: 24px 0 20px;
   color: #f2eee6;
@@ -1526,7 +1526,7 @@
 
 .lab-section-kicker {
   margin-bottom: 10px;
-  color: var(--brand-accent);
+  color: var(--pine);
   font-size: 10px;
   font-weight: 720;
   letter-spacing: .14em;
@@ -1664,7 +1664,7 @@
     left: 24px;
   }
 
-  .featured-brew-hero h1 {
+  .featured-brew-hero h2 {
     font-size: 56px;
   }
 }
@@ -2022,7 +2022,7 @@
 }
 
 .global-footer nav a span {
-  color: var(--brand-accent);
+  color: var(--pine);
   font-family: "SFMono-Regular", Consolas, monospace;
   font-size: 8px;
 }

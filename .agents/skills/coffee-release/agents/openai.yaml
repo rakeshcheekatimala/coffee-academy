@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coffee Academy Release"
+  short_description: "Verify the academy and capture the tested brew journeys"
+  default_prompt: "Use $coffee-release to audit this Coffee Academy feature and generate the release GIF."

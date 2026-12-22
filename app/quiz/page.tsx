@@ -209,7 +209,7 @@ export default function QuizPage() {
                     key={option.id}
                     onClick={() => handleAnswer(option.value)}
                     variant="outline"
-                    className="w-full justify-start h-auto py-4 text-left hover:bg-coffee-gold/10 hover:border-coffee-gold"
+                    className="w-full whitespace-normal justify-start h-auto py-4 text-left hover:bg-coffee-gold/10 hover:border-coffee-gold"
                   >
                     {option.label}
                   </Button>

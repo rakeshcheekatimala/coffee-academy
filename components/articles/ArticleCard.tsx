@@ -73,7 +73,7 @@ export function ArticleCard({ article, index = 0, variant = 'default' }: Article
                   </span>
                   <span>by {article.author}</span>
                 </div>
-                <span className="text-amber-600 group-hover:text-amber-700 flex items-center gap-1 font-medium">
+                <span className="text-[var(--pine)] group-hover:text-amber-700 flex items-center gap-1 font-medium">
                   Read Article
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </span>
@@ -108,7 +108,7 @@ export function ArticleCard({ article, index = 0, variant = 'default' }: Article
                 {article.title}
               </h3>
             </div>
-            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-amber-600 group-hover:translate-x-1 transition-all flex-shrink-0 mt-1" />
+            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-[var(--pine)] group-hover:translate-x-1 transition-all flex-shrink-0 mt-1" />
           </div>
         </Link>
       </motion.div>
@@ -156,7 +156,7 @@ export function ArticleCard({ article, index = 0, variant = 'default' }: Article
                   })}
                 </span>
               </div>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 group-hover:text-amber-600 transition-all" />
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 group-hover:text-[var(--pine)] transition-all" />
             </div>
           </CardContent>
         </Card>

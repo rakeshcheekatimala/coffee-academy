@@ -1,6 +1,11 @@
 import { FeaturedBrew } from '@/lib/types';
-import { getRecommendation } from './recommendations';
 import { getRecipe } from './recipes';
+
+function requireRecipe(id: string) {
+  const recipe = getRecipe(id);
+  if (!recipe) throw new Error('Unknown featured recipe ' + id);
+  return recipe;
+}
 
 // Weekly featured brews - rotates based on week number
 export const featuredBrews: FeaturedBrew[] = [
@@ -18,33 +23,7 @@ export const featuredBrews: FeaturedBrew[] = [
       description: 'A legendary origin known for its delicate, floral character. Yirgacheffe coffees are prized for their jasmine-like aromatics and bright fruit notes that dance on the palate.',
       bestFor: ['Pour-over', 'Light roast enthusiasts', 'Black coffee drinkers'],
     },
-    recipe: getRecipe('v60-pour-over') || {
-      id: 'v60-pour-over',
-      title: 'V60 Pour-Over',
-      description: 'The perfect method to showcase Ethiopian Yirgacheffe\'s delicate flavors',
-      category: 'hot',
-      difficulty: 'medium',
-      time: '4 minutes',
-      servings: 1,
-      coffeeAmount: '20g',
-      waterAmount: '300ml',
-      waterTemp: '200°F',
-      brewTime: '3-4 minutes',
-      ingredients: [
-        { name: 'Ethiopian Yirgacheffe', amount: '20', unit: 'g' },
-        { name: 'Water', amount: '300', unit: 'ml' },
-      ],
-      tools: ['V60', 'Gooseneck kettle', 'Scale', 'Timer'],
-      grindSize: 'medium-fine',
-      steps: [
-        { step: 1, instruction: 'Heat water to 200°F and rinse filter' },
-        { step: 2, instruction: 'Add 20g medium-fine ground coffee' },
-        { step: 3, instruction: 'Bloom with 40g water for 30 seconds' },
-        { step: 4, instruction: 'Pour in circles to 300g total' },
-        { step: 5, instruction: 'Total brew time: 3-4 minutes' },
-      ],
-      tips: ['Use a gooseneck kettle for control', 'Slightly cooler water highlights florals'],
-    },
+    recipe: requireRecipe('v60-pour-over'),
     tastingNotes: [
       'Bright jasmine aromatics from the first sniff',
       'Blueberry sweetness that lingers on the palate',
@@ -88,33 +67,7 @@ export const featuredBrews: FeaturedBrew[] = [
       description: 'The quintessential everyday coffee. Brazilian Santos offers comforting, familiar flavors that make it perfect for any time of day. Named after the port city from which these beans are shipped.',
       bestFor: ['French press', 'Daily drinking', 'Coffee with milk', 'Beginners'],
     },
-    recipe: getRecipe('french-press') || {
-      id: 'french-press',
-      title: 'French Press',
-      description: 'A full-bodied brew that highlights Brazilian Santos\' rich, smooth character',
-      category: 'hot',
-      difficulty: 'easy',
-      time: '5 minutes',
-      servings: 2,
-      coffeeAmount: '30g',
-      waterAmount: '500ml',
-      waterTemp: '200°F',
-      brewTime: '4 minutes',
-      ingredients: [
-        { name: 'Brazilian Santos', amount: '30', unit: 'g' },
-        { name: 'Water', amount: '500', unit: 'ml' },
-      ],
-      tools: ['French press', 'Kettle', 'Scale', 'Timer'],
-      grindSize: 'coarse',
-      steps: [
-        { step: 1, instruction: 'Coarsely grind 30g of coffee' },
-        { step: 2, instruction: 'Add grounds and pour 500ml water at 200°F' },
-        { step: 3, instruction: 'Steep for 4 minutes' },
-        { step: 4, instruction: 'Break crust, remove foam, press slowly' },
-        { step: 5, instruction: 'Pour and enjoy immediately' },
-      ],
-      tips: ['Coarse grind prevents over-extraction', 'Don\'t squeeze the plunger'],
-    },
+    recipe: requireRecipe('french-press'),
     tastingNotes: [
       'Roasted hazelnut aroma that fills the room',
       'Milk chocolate sweetness throughout',
@@ -158,33 +111,7 @@ export const featuredBrews: FeaturedBrew[] = [
       description: 'The gold standard of balanced coffee. Colombian Supremo offers the perfect middle ground — enough complexity to be interesting, enough familiarity to be comforting.',
       bestFor: ['Any brewing method', 'All-day drinking', 'Introducing friends to specialty coffee'],
     },
-    recipe: getRecipe('aeropress') || {
-      id: 'aeropress',
-      title: 'AeroPress',
-      description: 'Quick, clean, and highlights Colombian coffee\'s natural balance',
-      category: 'hot',
-      difficulty: 'easy',
-      time: '2 minutes',
-      servings: 1,
-      coffeeAmount: '15g',
-      waterAmount: '200ml',
-      waterTemp: '200°F',
-      brewTime: '1:30',
-      ingredients: [
-        { name: 'Colombian Supremo', amount: '15', unit: 'g' },
-        { name: 'Water', amount: '200', unit: 'ml' },
-      ],
-      tools: ['AeroPress', 'Kettle', 'Scale', 'Timer'],
-      grindSize: 'medium-fine',
-      steps: [
-        { step: 1, instruction: 'Add 15g medium-fine ground coffee' },
-        { step: 2, instruction: 'Add 200ml water, stir gently' },
-        { step: 3, instruction: 'Steep for 1 minute' },
-        { step: 4, instruction: 'Press slowly for 30 seconds' },
-        { step: 5, instruction: 'Enjoy as is or add hot water for Americano' },
-      ],
-      tips: ['Don\'t press too hard', 'Experiment with inverted method'],
-    },
+    recipe: requireRecipe('aeropress'),
     tastingNotes: [
       'Sweet caramel and toffee on the nose',
       'Crisp red apple acidity that\'s bright but gentle',
@@ -228,33 +155,7 @@ export const featuredBrews: FeaturedBrew[] = [
       description: 'A special seasonal blend crafted for the holidays. Combining Central American brightness with Indonesian earthiness, then roasted to bring out warming spice notes naturally present in the beans.',
       bestFor: ['Holiday gatherings', 'With dessert', 'Cold winter mornings'],
     },
-    recipe: getRecipe('french-press') || {
-      id: 'french-press',
-      title: 'French Press',
-      description: 'Rich and full-bodied to match the holiday season',
-      category: 'hot',
-      difficulty: 'easy',
-      time: '5 minutes',
-      servings: 4,
-      coffeeAmount: '60g',
-      waterAmount: '1000ml',
-      waterTemp: '200°F',
-      brewTime: '4 minutes',
-      ingredients: [
-        { name: 'Holiday Blend', amount: '60', unit: 'g' },
-        { name: 'Water', amount: '1000', unit: 'ml' },
-      ],
-      tools: ['Large French press', 'Kettle', 'Scale'],
-      grindSize: 'coarse',
-      steps: [
-        { step: 1, instruction: 'Coarsely grind 60g of Holiday Blend' },
-        { step: 2, instruction: 'Add to large French press' },
-        { step: 3, instruction: 'Pour 1000ml water at 200°F' },
-        { step: 4, instruction: 'Steep 4 minutes, break crust, press' },
-        { step: 5, instruction: 'Share with loved ones!' },
-      ],
-      tips: ['Perfect for serving a crowd', 'Try with a splash of eggnog'],
-    },
+    recipe: requireRecipe('french-press'),
     tastingNotes: [
       'Warming cinnamon and clove aromatics',
       'Rich dark chocolate depth',

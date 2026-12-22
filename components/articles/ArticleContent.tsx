@@ -95,14 +95,12 @@ function parseContent(content: string): React.ReactNode {
   };
 
   const parseInlineMarkdown = (text: string): React.ReactNode => {
-    // Bold
-    text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-    // Italic
-    text = text.replace(/\*(.+?)\*/g, '<em>$1</em>');
-    // Inline code
-    text = text.replace(/`(.+?)`/g, '<code class="bg-amber-100 px-1.5 py-0.5 rounded text-sm font-mono text-amber-800">$1</code>');
-    
-    return <span dangerouslySetInnerHTML={{ __html: text }} />;
+    return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g).map((part, i) => {
+      if (i % 2 === 0) return part;
+      if (part.startsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
+      if (part.startsWith('*')) return <em key={i}>{part.slice(1, -1)}</em>;
+      return <code className="bg-amber-100 text-amber-800" key={i}>{part.slice(1, -1)}</code>;
+    });
   };
 
   for (let i = 0; i < lines.length; i++) {
@@ -134,11 +132,7 @@ function parseContent(content: string): React.ReactNode {
     // Headers
     if (trimmedLine.startsWith('# ')) {
       flushList();
-      elements.push(
-        <h1 key={elements.length} className="text-3xl font-bold text-coffee-dark mt-8 mb-4" style={{ fontFamily: 'Georgia, serif' }}>
-          {trimmedLine.slice(2)}
-        </h1>
-      );
+      // The page already renders the article title.
       continue;
     }
     if (trimmedLine.startsWith('## ')) {
@@ -240,7 +234,7 @@ export function ArticleContent({ article, relatedArticles = [] }: ArticleContent
           {article.title}
         </h1>
 
-        <p className="text-xl text-coffee-medium/70 mb-6">{article.excerpt}</p>
+        <p className="text-xl text-[var(--ink-soft)] mb-6">{article.excerpt}</p>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
           <span className="flex items-center gap-2">
@@ -303,7 +297,7 @@ export function ArticleContent({ article, relatedArticles = [] }: ArticleContent
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-amber-600" />
+                <BookOpen className="w-5 h-5 text-[var(--pine)]" />
                 Related Articles
               </CardTitle>
             </CardHeader>
@@ -330,7 +324,7 @@ export function ArticleContent({ article, relatedArticles = [] }: ArticleContent
             <h3 className="text-xl font-bold text-coffee-dark mb-2">
               Ready to put this knowledge to use?
             </h3>
-            <p className="text-coffee-medium/70 mb-6">
+            <p className="text-[var(--ink-soft)] mb-6">
               Explore our recipes and find your perfect brew.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

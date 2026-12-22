@@ -20,13 +20,13 @@ export function Navigation() {
   const toggleTheme = () => {
     const nextMode = !document.documentElement.classList.contains('dark');
     document.documentElement.classList.toggle('dark', nextMode);
-    window.localStorage.setItem('coffee-academy-theme', nextMode ? 'dark' : 'light');
+    try { window.localStorage.setItem('coffee-academy-theme', nextMode ? 'dark' : 'light'); } catch { /* Session only. */ }
   };
 
   return (
     <header className="site-header">
       <div className="header-inner page-shell">
-        <Link
+        <Link prefetch={false}
           href="/"
           className="site-brand"
           onClick={() => trackNavigation('Logo', 'header')}
@@ -40,7 +40,7 @@ export function Navigation() {
           {navLinks.map((link) => {
             const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
-              <Link
+              <Link prefetch={false}
                 key={link.href}
                 href={link.href}
                 className={active ? 'is-active' : undefined}
@@ -63,7 +63,7 @@ export function Navigation() {
             <Moon className="theme-icon-light" aria-hidden="true" />
             <Sun className="theme-icon-dark" aria-hidden="true" />
           </button>
-          <Link className="header-cta" href="/levels/1">
+          <Link prefetch={false} className="header-cta" href="/levels/1">
             Start learning <span aria-hidden="true">↗</span>
           </Link>
           <button
@@ -83,7 +83,7 @@ export function Navigation() {
         <nav id="mobile-navigation" className="mobile-nav page-shell" aria-label="Mobile navigation">
           <div>
             {navLinks.map((link, index) => (
-              <Link
+              <Link prefetch={false}
                 key={link.href}
                 href={link.href}
                 onClick={() => {
@@ -97,7 +97,7 @@ export function Navigation() {
               </Link>
             ))}
           </div>
-          <Link className="button-primary" href="/levels/1" onClick={() => setMobileMenuOpen(false)}>
+          <Link prefetch={false} className="button-primary" href="/levels/1" onClick={() => setMobileMenuOpen(false)}>
             Start learning <span>↗</span>
           </Link>
         </nav>

@@ -1,9 +1,11 @@
+import { guides } from './brew-guides';
 import { Recipe } from '@/lib/types';
 
 export const recipes: Recipe[] = [
+  ...guides,
   {
     id: 'v60-pour-over',
-    title: 'V60 Pour-Over',
+    title: 'Cone pour-over',
     description: 'Clean, bright coffee with full control over the brewing process.',
     category: 'hot',
     difficulty: 'medium',
@@ -17,7 +19,7 @@ export const recipes: Recipe[] = [
       { name: 'Coffee beans', amount: '20', unit: 'g' },
       { name: 'Water', amount: '300', unit: 'ml' }
     ],
-    tools: ['V60 dripper', 'V60 filter', 'Gooseneck kettle', 'Scale', 'Timer'],
+    tools: ['Cone dripper', 'Cone filter', 'Gooseneck kettle', 'Scale', 'Timer'],
     grindSize: 'medium-coarse',
     steps: [
       {
@@ -27,7 +29,7 @@ export const recipes: Recipe[] = [
       },
       {
         step: 2,
-        instruction: 'Place V60 on your cup or carafe. Add 20g of medium-coarse ground coffee.',
+        instruction: 'Place the cone on your cup or carafe. Add 20g of medium-coarse ground coffee.',
       },
       {
         step: 3,
@@ -115,7 +117,7 @@ export const recipes: Recipe[] = [
   },
   {
     id: 'aeropress',
-    title: 'AeroPress',
+    title: 'Manual coffee press',
     description: 'Quick, clean coffee that\'s perfect for travel or home.',
     category: 'hot',
     difficulty: 'easy',
@@ -129,7 +131,7 @@ export const recipes: Recipe[] = [
       { name: 'Coffee beans', amount: '15', unit: 'g' },
       { name: 'Water', amount: '250', unit: 'ml' }
     ],
-    tools: ['AeroPress', 'AeroPress filter', 'Scale', 'Kettle', 'Timer'],
+    tools: ['Manual coffee press', 'Paper disc', 'Scale', 'Kettle', 'Timer'],
     grindSize: 'medium-fine',
     steps: [
       {
@@ -139,7 +141,7 @@ export const recipes: Recipe[] = [
       },
       {
         step: 2,
-        instruction: 'Place AeroPress on your cup (standard method). Add 15g of medium-fine ground coffee.',
+        instruction: 'Place the press on your cup (standard method). Add 15g of medium-fine ground coffee.',
       },
       {
         step: 3,
@@ -203,7 +205,7 @@ export const recipes: Recipe[] = [
       },
       {
         step: 4,
-        instruction: 'Cover and let steep at room temperature or in refrigerator for 12-24 hours.',
+        instruction: 'Cover and let steep in the refrigerator for 12-24 hours.',
         duration: '12-24 hours'
       },
       {
@@ -250,7 +252,7 @@ export const recipes: Recipe[] = [
       },
       {
         step: 2,
-        instruction: 'Brew 2 shots of espresso (or 60ml of very strong coffee) directly over the ice.',
+        instruction: 'Brew a double espresso in a heatproof cup. Pour over the ice.',
       },
       {
         step: 3,
@@ -542,8 +544,10 @@ export const recipes: Recipe[] = [
   }
 ];
 
+const byId = new Map(recipes.map(recipe => [recipe.id, recipe]));
+
 export const getRecipe = (id: string): Recipe | undefined => {
-  return recipes.find(recipe => recipe.id === id);
+  return byId.get(id);
 };
 
 export const getRecipesByCategory = (category: 'cold' | 'hot' | 'beginner'): Recipe[] => {
