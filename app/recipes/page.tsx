@@ -25,7 +25,9 @@ export default async function RecipesPage({ searchParams }: Params) {
       (filter === 'All' ||
         r.category === filter.toLowerCase() ||
         (filter === 'Beginner' && r.difficulty === 'easy')) &&
-      (r.title + ' ' + r.description + ' ' + r.tools.join(' ')).toLowerCase().includes(q.toLowerCase()),
+      (r.title + ' ' + r.description + ' ' + r.tools.join(' '))
+        .toLowerCase()
+        .includes(q.toLowerCase()),
   );
   const pages = Math.ceil(matches.length / size);
   const page = Math.max(1, Math.min(pages, Math.floor(Number(params.page)) || 1));
@@ -49,11 +51,15 @@ export default async function RecipesPage({ searchParams }: Params) {
           piano as you brew.
         </p>
       </div>
-      <RegionPicks />
+
       <div className="brew-line catalogue">
         <nav aria-label="Filter recipes">
           {filters.map((name) => (
-            <Link key={name} href={url(1, name)} aria-current={filter === name ? 'page' : undefined}>
+            <Link
+              key={name}
+              href={url(1, name)}
+              aria-current={filter === name ? 'page' : undefined}
+            >
               {name}
             </Link>
           ))}
@@ -96,6 +102,10 @@ export default async function RecipesPage({ searchParams }: Params) {
           )}
         </nav>
       )}
+      <details className="places">
+        <summary>Explore recipes by country</summary>
+        <RegionPicks />
+      </details>
     </main>
   );
 }

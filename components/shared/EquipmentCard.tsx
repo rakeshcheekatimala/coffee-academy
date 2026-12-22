@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { motion } from 'framer-motion';
+
 import { Check, X } from 'lucide-react';
 import { Equipment } from '@/lib/types';
 
@@ -23,21 +23,13 @@ const difficultyColors = {
   advanced: 'bg-orange-500',
 };
 
-export function EquipmentCard({ equipment, index = 0 }: EquipmentCardProps) {
+export function EquipmentCard({ equipment }: EquipmentCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * 0.1 }}
-      whileHover={{ y: -5, transition: { duration: 0.2 } }}
-      className="h-full"
-    >
+    <div className="h-full">
       <Card className="h-full flex flex-col hover-glow transition-all">
         <CardHeader>
           <div className="flex items-start justify-between gap-2 mb-2">
-            <Badge className={priceColors[equipment.priceRange]}>
-              {equipment.priceRange}
-            </Badge>
+            <Badge className={priceColors[equipment.priceRange]}>{equipment.priceRange}</Badge>
             <Badge variant="outline" className={difficultyColors[equipment.difficulty]}>
               {equipment.difficulty}
             </Badge>
@@ -47,7 +39,7 @@ export function EquipmentCard({ equipment, index = 0 }: EquipmentCardProps) {
         </CardHeader>
         <CardContent className="flex-grow space-y-4">
           <p className="text-sm text-muted-foreground">{equipment.description}</p>
-          
+
           <div>
             <p className="text-sm font-medium mb-2 flex items-center gap-2">
               <Check className="h-4 w-4 text-green-600" />
@@ -55,11 +47,13 @@ export function EquipmentCard({ equipment, index = 0 }: EquipmentCardProps) {
             </p>
             <ul className="text-sm text-muted-foreground space-y-1 ml-6">
               {equipment.pros.map((pro, i) => (
-                <li key={i} className="list-disc">{pro}</li>
+                <li key={i} className="list-disc">
+                  {pro}
+                </li>
               ))}
             </ul>
           </div>
-          
+
           <div>
             <p className="text-sm font-medium mb-2 flex items-center gap-2">
               <X className="h-4 w-4 text-red-600" />
@@ -67,13 +61,14 @@ export function EquipmentCard({ equipment, index = 0 }: EquipmentCardProps) {
             </p>
             <ul className="text-sm text-muted-foreground space-y-1 ml-6">
               {equipment.cons.map((con, i) => (
-                <li key={i} className="list-disc">{con}</li>
+                <li key={i} className="list-disc">
+                  {con}
+                </li>
               ))}
             </ul>
           </div>
         </CardContent>
       </Card>
-    </motion.div>
+    </div>
   );
 }
-

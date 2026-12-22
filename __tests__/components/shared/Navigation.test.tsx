@@ -17,7 +17,7 @@ jest.mock('next/navigation', () => ({
 describe('Navigation', () => {
   it('renders navigation with logo', () => {
     render(<Navigation />);
-    expect(screen.getByText('COFFEE / ACADEMY')).toBeInTheDocument();
+    expect(screen.getByText('Coffee Academy')).toBeInTheDocument();
   });
 
   it('renders navigation links', () => {

@@ -116,7 +116,6 @@ During roasting, coffee beans undergo chemical changes called the Maillard react
 - No oil on surface
 - Roasted to first crack (385-400°F)
 - Highest acidity
-- Most caffeine (by volume)
 
 **Flavor Profile**:
 - Bright, vibrant acidity
@@ -136,7 +135,6 @@ During roasting, coffee beans undergo chemical changes called the Maillard react
 - Little to no oil on surface
 - Roasted past first crack (410-430°F)
 - Balanced acidity
-- Moderate caffeine
 
 **Flavor Profile**:
 - Balance of origin and roast flavors
@@ -156,7 +154,6 @@ During roasting, coffee beans undergo chemical changes called the Maillard react
 - Oily surface
 - Roasted to or past second crack (440-465°F)
 - Low acidity
-- Slightly less caffeine (by volume)
 
 **Flavor Profile**:
 - Bold, smoky, bitter-sweet
@@ -183,7 +180,7 @@ During roasting, coffee beans undergo chemical changes called the Maillard react
 ## Common Misconceptions
 
 ### "Dark roast has more caffeine"
-**False**: Light roasts actually have slightly more caffeine by volume because the beans are denser. However, the difference is minimal.
+Roast color alone is a poor way to estimate caffeine. The variety, amount of ground coffee and size of your drink all matter.
 
 ### "Dark roast is stronger"
 **It depends**: Dark roasts taste bolder and more bitter, but "strength" in coffee typically refers to the brew ratio (coffee to water), not the roast level.

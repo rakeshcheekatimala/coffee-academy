@@ -1,124 +1,77 @@
-'use client';
-
 import { notFound } from 'next/navigation';
-import { use } from 'react';
-import { getLevel, getTotalLevels } from '@/lib/content/levels';
-import { LevelContent } from '@/components/level/LevelContent';
-import { ProgressBar } from '@/components/shared/ProgressBar';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { levels } from '@/lib/content/levels';
+import { LevelContent } from '@/components/level/LevelContent';
+import { MarkChapter } from '@/components/level/Progress';
 import { GrindSizeVisual } from '@/components/shared/GrindSizeVisual';
-import { trackLevelView, trackLevelNavigation } from '@/lib/utils/analytics';
+import { Plate } from '@/components/field/Plate';
 
-interface LevelPageProps {
-  params: Promise<{ levelId: string }>;
+type Props = { params: Promise<{ levelId: string }> };
+export function generateStaticParams() {
+  return levels.map((l) => ({ levelId: String(l.id) }));
 }
-
-export default function LevelPage({ params }: LevelPageProps) {
-  const { levelId } = use(params);
-  const levelNumber = parseInt(levelId);
-  const level = getLevel(levelNumber);
-  const totalLevels = getTotalLevels();
-
-  if (!level) {
-    notFound();
-  }
-
-  const previousLevel = levelNumber > 1 ? levelNumber - 1 : null;
-  const nextLevel = levelNumber < totalLevels ? levelNumber + 1 : null;
-
-  // Check if level 6 (Grind Size Guide) to show special component
-  const isGrindSizeLevel = levelNumber === 6;
-
-  // Track level view
-  useEffect(() => {
-    if (level) {
-      trackLevelView(level.id, level.title);
-    }
-  }, [level]);
-
+async function chapter({ params }: Props) {
+  const { levelId } = await params;
+  return levels.find((l) => String(l.id) === levelId) ?? notFound();
+}
+export async function generateMetadata(props: Props) {
+  const level = await chapter(props);
+  return { title: level.title + ' | Coffee Academy', description: level.description };
+}
+export default async function LevelPage(props: Props) {
+  const level = await chapter(props);
+  const { id } = level;
   return (
-    <div className="min-h-screen bg-background">
-      <div className="detail-shell">
-        {/* Header */}
-        <div className="detail-intro">
-          <div className="level-meta-row">
-            <div className="level-meta-actions">
-              <Button asChild variant="ghost" size="sm">
-                <Link href="/levels">
-                  <ArrowLeft className="h-4 w-4 mr-2" />
-                  Back to Levels
-                </Link>
-              </Button>
-              <Badge variant="outline" className="text-lg">
-                Level {level.id}
-              </Badge>
-            </div>
-            <div className="level-progress">
-              <ProgressBar current={level.id} total={totalLevels} />
-            </div>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">{level.title}</h1>
-          <p className="text-xl text-muted-foreground">{level.description}</p>
+    <main className="brew-shell lesson">
+      <Link className="brew-back" href="/levels">
+        ← All chapters
+      </Link>
+      <div className="lesson-cover">
+        <div>
+          <span className="brew-tag">
+            Chapter 0{id} of 0{levels.length}
+          </span>
+          <h1>{level.title}</h1>
+          <p>{level.description}</p>
+          <details>
+            <summary>
+              {level.question}
+              <span>Reveal the answer</span>
+            </summary>
+            <p>{level.answer}</p>
+          </details>
         </div>
-
-        {/* Special component for Level 6 */}
-        {isGrindSizeLevel && (
-          <div className="mb-8">
-            <GrindSizeVisual />
-          </div>
-        )}
-
-        {/* Level Content */}
-        <LevelContent sections={level.content.sections} />
-
-        {/* Navigation */}
-        <div className="level-pagination">
-          <div className="level-pagination-slot">
-            {previousLevel ? (
-              <Button asChild variant="outline" className="w-full md:w-auto">
-                <Link 
-                  href={`/levels/${previousLevel}`}
-                  onClick={() => trackLevelNavigation('previous', levelNumber, previousLevel)}
-                >
-                  <ArrowLeft className="h-4 w-4 mr-2" />
-                  Previous Level
-                </Link>
-              </Button>
-            ) : (
-              <div />
-            )}
-          </div>
-
-          <Button asChild variant="outline">
-            <Link href="/levels">All Levels</Link>
-          </Button>
-
-          <div className="level-pagination-slot level-pagination-slot-end">
-            {nextLevel ? (
-              <Button asChild className="w-full md:w-auto">
-                <Link 
-                  href={`/levels/${nextLevel}`}
-                  onClick={() => trackLevelNavigation('next', levelNumber, nextLevel)}
-                >
-                  Next Level
-                  <ArrowRight className="h-4 w-4 ml-2" />
-                </Link>
-              </Button>
-            ) : (
-              <Button asChild className="w-full md:w-auto">
-                <Link href="/recipes">
-                  View Recipes
-                  <ArrowRight className="h-4 w-4 ml-2" />
-                </Link>
-              </Button>
-            )}
-          </div>
-        </div>
+        <Plate subject={level.subject} />
       </div>
-    </div>
+      <div className="lesson-body">
+        <LevelContent sections={level.content.sections} />
+        {id === 6 && <GrindSizeVisual />}
+        <aside>
+          <span className="brew-tag">Try it yourself</span>
+          <h2>At your counter</h2>
+          <p>{level.exercise}</p>
+          <Link prefetch={false} href={level.practice[1]}>
+            {level.practice[0]} →
+          </Link>
+        </aside>
+        <MarkChapter id={id} total={levels.length} title={level.title} key={id} />
+        <nav className="brew-line" aria-label="Chapter navigation">
+          {id > 1 ? (
+            <Link href={'/levels/' + (id - 1)}>← Previous chapter</Link>
+          ) : (
+            <Link href="/levels">All chapters</Link>
+          )}
+          {id < levels.length ? (
+            <Link className="primary-brew" href={'/levels/' + (id + 1)}>
+              Next chapter →
+            </Link>
+          ) : (
+            <Link className="primary-brew" href="/recipes">
+              Pick a brew →
+            </Link>
+          )}
+        </nav>
+      </div>
+    </main>
   );
 }

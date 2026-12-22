@@ -1,35 +1,46 @@
 import Link from 'next/link';
-
-const footerLinks = [
-  { href: '/articles', label: 'Learn' },
-  { href: '/recipes', label: 'Brew' },
-  { href: '/lab', label: 'Lab' },
-  { href: '/glossary', label: 'Glossary' },
-  { href: '/brew-of-the-week', label: 'Featured' },
+const groups = [
+  [
+    ['Chapters', '/levels'],
+    ['Field notes', '/articles'],
+    ['Glossary', '/glossary'],
+    ['Café guide', '/explore'],
+  ],
+  [
+    ['Recipes', '/recipes'],
+    ['Extraction lab', '/lab'],
+    ['Weekly brew', '/brew-of-the-week'],
+  ],
+  [
+    ['Taste quiz', '/quiz'],
+    ['Coffee finder', '/wizard'],
+    ['Roast guide', '/recommendations'],
+  ],
 ];
-
 export function SiteFooter() {
   return (
     <footer className="global-footer">
-      <div className="page-shell global-footer-inner">
-        <div className="global-footer-intro">
+      <div className="page-shell footer-inner">
+        <div>
           <Link prefetch={false} className="footer-brand" href="/" aria-label="Coffee Academy home">
             <span className="brand-mark" aria-hidden="true" />
-            <span>COFFEE / ACADEMY</span>
+            Coffee Academy
           </Link>
-          <p>Knowledge for a better cup.</p>
+          <p>One cup at a time.</p>
+          <small>© {new Date().getFullYear()} Coffee Academy</small>
         </div>
         <nav aria-label="Footer navigation">
-          {footerLinks.map((link, index) => (
-            <Link prefetch={false} key={link.href} href={link.href}>
-              <span>0{index + 1}</span>{link.label}
-            </Link>
+          {groups.map((group, i) => (
+            <div key={i}>
+              <strong>{['Learn', 'Brew', 'Find your cup'][i]}</strong>
+              {group.map(([label, href]) => (
+                <Link prefetch={false} key={href} href={href}>
+                  {label}
+                </Link>
+              ))}
+            </div>
           ))}
         </nav>
-        <div className="global-footer-meta">
-          <span>Independent coffee education</span>
-          <span>© {new Date().getFullYear()}</span>
-        </div>
       </div>
     </footer>
   );

@@ -1,7 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
-
 interface ProgressBarProps {
   current: number;
   total: number;
@@ -16,7 +14,9 @@ export function ProgressBar({ current, total, label }: ProgressBarProps) {
       {label && (
         <div className="flex justify-between items-center text-sm text-muted-foreground">
           <span>{label}</span>
-          <span className="font-medium">{current} / {total}</span>
+          <span className="font-medium">
+            {current} / {total}
+          </span>
         </div>
       )}
       <div
@@ -27,12 +27,7 @@ export function ProgressBar({ current, total, label }: ProgressBarProps) {
         aria-valuemax={100}
         aria-valuenow={Math.round(percentage)}
       >
-        <motion.div
-          initial={{ width: 0 }}
-          animate={{ width: `${percentage}%` }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="h-full bg-accent"
-        />
+        <div style={{ width: percentage + '%' }} className="h-full bg-primary" />
       </div>
     </div>
   );

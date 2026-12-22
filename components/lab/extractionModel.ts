@@ -34,7 +34,7 @@ const clamp = (value: number, min: number, max: number) => Math.min(Math.max(val
 export function calculateExtraction(settings: LabSettings): ExtractionMetrics {
   const fineGrindEffect = (10 - settings.grind) * 1.15;
   const temperatureEffect = (settings.temperature - 88) * 0.34;
-  const ratioEffect = (17.5 - settings.ratio) * 0.42;
+  const ratioEffect = (settings.ratio - 14.5) * 0.42;
   const bloomEffect = Math.min(settings.bloom, 45) * 0.035;
   const pourEffect = (settings.pourSpeed - 5) * 0.34;
   const timeEffect = (settings.brewTime - 150) * 0.022;
@@ -65,10 +65,10 @@ export function calculateExtraction(settings: LabSettings): ExtractionMetrics {
 
   const guidance =
     cup === 'Balanced'
-      ? 'You are in the specialty sweet spot. Nudge ratio or pour speed for texture, not rescue.'
+      ? 'Brew a second cup at the same settings. Let it cool a little and see if you still notice sweetness.'
       : cup === 'Under-extracted'
-        ? 'Go finer, brew hotter, or extend contact time to pull more sweetness from the grounds.'
-        : 'Go coarser, cool the water, or shorten contact time to reduce dry bitter compounds.';
+        ? 'Try one step finer. Keep the dose and water the same, then taste for a sweeter finish.'
+        : 'Try one step coarser. Keep the dose and water the same and see if the drying finish fades.';
 
   return {
     extraction,

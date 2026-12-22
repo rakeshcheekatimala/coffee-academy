@@ -5,8 +5,10 @@ import { Hero } from '@/components/shared/Hero';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ProgressBar } from '@/components/shared/ProgressBar';
-import { motion } from 'framer-motion';
+
 import { Coffee } from 'lucide-react';
+import Link from 'next/link';
+import { tasteMatch } from '@/lib/content/taste';
 import { trackQuizStart, trackQuizAnswer, trackQuizComplete } from '@/lib/utils/analytics';
 
 interface QuizQuestion {
@@ -28,7 +30,7 @@ const questions: QuizQuestion[] = [
   },
   {
     id: '2',
-    question: 'How do you prefer your coffee strength?',
+    question: 'How strong do you like your coffee?',
     options: [
       { id: 'a', label: 'Light and mild', value: 'light' },
       { id: 'b', label: 'Medium and balanced', value: 'medium' },
@@ -64,29 +66,6 @@ const questions: QuizQuestion[] = [
   },
 ];
 
-const results: Record<string, { profile: string; description: string; recommendations: string[] }> = {
-  fruity_light_high_morning_black: {
-    profile: 'Bright & Fruity Explorer',
-    description: 'You enjoy bright, fruity flavors with high acidity. Perfect for light roasts and pour-over brewing.',
-    recommendations: ['Ethiopian Light Roast', 'Kenyan Light Roast', 'Pour-over brewing method'],
-  },
-  chocolatey_medium_low_allday_milk: {
-    profile: 'Balanced & Smooth',
-    description: 'You prefer balanced, chocolatey flavors that work well with milk. Medium roasts are perfect for you.',
-    recommendations: ['Brazilian Medium Roast', 'Colombian Medium Roast', 'French Press or Latte'],
-  },
-  earthy_strong_low_morning_black: {
-    profile: 'Bold & Strong',
-    description: 'You love bold, earthy flavors with low acidity. Dark roasts and strong brewing methods suit you.',
-    recommendations: ['Sumatran Dark Roast', 'French Press', 'Espresso'],
-  },
-  default: {
-    profile: 'Adventurous Beginner',
-    description: 'You\'re open to exploring different coffee flavors. Start with balanced medium roasts and experiment!',
-    recommendations: ['Colombian Medium Roast', 'Guatemalan Medium Roast', 'Try different brewing methods'],
-  },
-};
-
 export default function QuizPage() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -98,7 +77,7 @@ export default function QuizPage() {
       trackQuizStart();
     }
     trackQuizAnswer(question.id, value, currentQuestion + 1);
-    
+
     const newAnswers = { ...answers, [question.id]: value };
     setAnswers(newAnswers);
 
@@ -106,14 +85,9 @@ export default function QuizPage() {
       setCurrentQuestion(currentQuestion + 1);
     } else {
       setShowResult(true);
-      const result = getResult();
+      const result = tasteMatch(newAnswers);
       trackQuizComplete(result.profile);
     }
-  };
-
-  const getResult = () => {
-    const key = `${answers['1']}_${answers['2']}_${answers['3']}_${answers['4']}_${answers['5']}`;
-    return results[key] || results.default;
   };
 
   const resetQuiz = () => {
@@ -123,21 +97,17 @@ export default function QuizPage() {
   };
 
   if (showResult) {
-    const result = getResult();
+    const result = tasteMatch(answers);
     return (
-      <div className="min-h-screen">
+      <main className="min-h-screen">
         <Hero
-          title="Your Taste Match"
+          title="Your taste match"
+          subject="beans"
           description="A clear starting point based on the way you like to drink coffee."
         />
 
         <div className="container mx-auto px-4 py-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-2xl mx-auto"
-          >
+          <div className="max-w-2xl mx-auto">
             <Card className="hover-glow">
               <CardHeader>
                 <CardTitle className="text-3xl flex items-center gap-3">
@@ -148,7 +118,7 @@ export default function QuizPage() {
               </CardHeader>
               <CardContent className="space-y-6">
                 <div>
-                  <h3 className="text-xl font-semibold mb-4">Recommended for You:</h3>
+                  <h3 className="text-xl font-semibold mb-4">Try this next</h3>
                   <ul className="space-y-2">
                     {result.recommendations.map((rec, index) => (
                       <li key={index} className="flex items-start gap-3">
@@ -158,7 +128,12 @@ export default function QuizPage() {
                     ))}
                   </ul>
                 </div>
-                <Button onClick={resetQuiz} className="w-full" size="lg">
+                <Button asChild className="w-full">
+                  <Link prefetch={false} href={'/recipes/' + result.recipe}>
+                    Brew {result.method} →
+                  </Link>
+                </Button>
+                <Button onClick={resetQuiz} variant="outline" className="w-full" size="lg">
                   Take Quiz Again
                 </Button>
                 <Button asChild variant="outline" className="w-full">
@@ -166,36 +141,28 @@ export default function QuizPage() {
                 </Button>
               </CardContent>
             </Card>
-          </motion.div>
+          </div>
         </div>
-      </div>
+      </main>
     );
   }
 
   const question = questions[currentQuestion];
 
   return (
-    <div className="min-h-screen">
+    <main className="min-h-screen">
       <Hero
-        title="Find Your Coffee Taste"
-        description="Answer a few questions to discover your perfect coffee match."
+        title="Find your coffee taste"
+        label="The taste quiz"
+        subject="cup"
+        description="Five questions about the flavors and textures you enjoy. Pick whichever sounds best today."
       />
 
       <div className="container mx-auto px-4 py-16">
         <div className="max-w-2xl mx-auto">
-          <ProgressBar
-            current={currentQuestion + 1}
-            total={questions.length}
-            label="Question"
-          />
+          <ProgressBar current={currentQuestion + 1} total={questions.length} />
 
-          <motion.div
-            key={currentQuestion}
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.3 }}
-          >
+          <div key={currentQuestion} aria-live="polite">
             <Card className="mt-8 hover-glow">
               <CardHeader>
                 <CardTitle className="text-2xl">{question.question}</CardTitle>
@@ -216,9 +183,9 @@ export default function QuizPage() {
                 ))}
               </CardContent>
             </Card>
-          </motion.div>
+          </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
