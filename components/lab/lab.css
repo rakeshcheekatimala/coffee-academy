@@ -1,0 +1,196 @@
+.lab-workbench,
+.taste-meters {
+  display: grid;
+  grid-template-columns: 1.13fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.lab .brew-heading {
+  padding-top: 18px;
+}
+.lab-print,
+.dials {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--card);
+}
+.lab-print {
+  position: relative;
+}
+.lab-print .picture {
+  aspect-ratio: 1.78;
+}
+.lab-print .stream {
+  animation-iteration-count: 3;
+}
+.balance-scale {
+  position: absolute;
+  top: 14px;
+  left: 4%;
+  width: 40%;
+  padding: 10px 16px 16px;
+  border-radius: 16px;
+  background: #fffaebef;
+  color: #38261c;
+}
+.balance-scale > div:first-child,
+.dial > span,
+.dial small {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.balance-scale > div:first-child {
+  font: 600 12px/1.6 Arial;
+  margin-bottom: 6px;
+}
+.balance-track {
+  height: 6px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #e4ad45, #318165 50%, #733416);
+  position: relative;
+}
+.balance-track i {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  transform: translate(-50%, -30%);
+  background: #302118;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px #302118;
+  border-radius: 50%;
+}
+.dials,
+.lab-result {
+  padding: clamp(18px, 2vw, 32px);
+}
+.lab-workbench h2,
+.taste-meters h2 {
+  font-size: clamp(24px, 2.3vw, 34px);
+}
+.lab-result h2 {
+  margin: 9px 0;
+}
+.dials button,
+.dials summary {
+  min-height: 44px;
+  color: var(--pine);
+  font-size: 15px;
+}
+.dials .brew-line {
+  gap: 8px;
+}
+.presets {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0 20px;
+}
+.presets button {
+  flex: 1;
+  padding: 6px 2px;
+  border: 1px solid var(--line);
+  border-radius: 50px;
+}
+.presets [aria-pressed='true'] {
+  background: var(--pine);
+  color: var(--on-pine);
+}
+.dial {
+  display: block;
+  margin: 8px 0;
+}
+.dial > span {
+  font-weight: 600;
+}
+.dial b {
+  font-variant-numeric: tabular-nums;
+  color: var(--pine);
+}
+.dial input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  accent-color: var(--pine);
+  cursor: pointer;
+}
+.dial small {
+  margin-top: -6px;
+  color: var(--ink-soft);
+}
+.dials details {
+  border-block: 1px solid var(--line);
+}
+.dials summary {
+  padding: 11px 0;
+}
+.lab-note {
+  margin: 16px 0;
+  font-size: 14px;
+}
+.taste-meters {
+  padding: 36px 0 0;
+  align-items: center;
+}
+.taste-meters p {
+  margin: 9px 0 15px;
+}
+.taste-meters a {
+  color: var(--pine);
+}
+.taste-meters label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-transform: capitalize;
+}
+.taste-meters meter {
+  width: 65%;
+  height: 20px;
+}
+.taste-meters meter::-webkit-meter-optimum-value {
+  background: var(--pine);
+}
+@media (max-width: 1000px) {
+  .balance-scale {
+    width: 46%;
+    left: 2%;
+    top: 9px;
+    padding: 7px 10px 13px;
+  }
+}
+@media (max-width: 800px) {
+  .lab-workbench,
+  .taste-meters {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .lab-print .picture {
+    aspect-ratio: 2.25;
+  }
+  .lab-result {
+    padding: 15px 18px;
+  }
+  .lab-result p {
+    font-size: 15px;
+  }
+  .balance-scale {
+    position: static;
+    width: auto;
+    min-width: 0;
+    background: transparent;
+    color: inherit;
+    padding: 9px 24px 0;
+  }
+  .lab .brew-heading {
+    padding: 0;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .dials {
+    padding: 16px;
+  }
+  .presets button {
+    font-size: 14px;
+  }
+}

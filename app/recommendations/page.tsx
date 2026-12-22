@@ -1,233 +1,97 @@
-'use client';
-
-import { getBeginnerRecommendations, getRecommendationsByRoast } from '@/lib/content/recommendations';
+import Link from 'next/link';
+import {
+  getBeginnerRecommendations,
+  getRecommendationsByRoast,
+} from '@/lib/content/recommendations';
 import { Hero } from '@/components/shared/Hero';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { motion } from 'framer-motion';
-import { MapPin } from 'lucide-react';
+
+const groups = ['beginner', 'light', 'medium', 'dark'] as const;
+const methods = {
+  light: 'v60-pour-over',
+  medium: 'beginner-drip',
+  'medium-dark': 'french-press',
+  dark: 'french-press',
+};
+export const metadata = {
+  title: 'Roast guide | Coffee Academy',
+  description:
+    'Compare flavor descriptions for different roasts and choose a brewing method to try at home.',
+};
 
 export default function RecommendationsPage() {
-  const beginnerRecs = getBeginnerRecommendations();
-  const lightRoasts = getRecommendationsByRoast('light');
-  const mediumRoasts = getRecommendationsByRoast('medium');
-  const darkRoasts = getRecommendationsByRoast('dark');
-
-  const acidityColors = {
-    low: 'bg-green-500',
-    medium: 'bg-yellow-500',
-    high: 'bg-orange-500',
-  };
-
-  const bodyColors = {
-    light: 'bg-blue-500',
-    medium: 'bg-purple-500',
-    full: 'bg-red-500',
-  };
-
   return (
-    <div className="min-h-screen">
+    <main>
       <Hero
-        title="Recommended Coffee for Beginners"
-        description="Discover the best coffees to start your coffee journey. These recommendations are perfect for those new to specialty coffee."
+        title="Find a roast"
+        subject="beans"
+        label="Buying beans"
+        description="Use these bags as examples when you shop. Look for a roast and flavor you enjoy. Even nearby farms can produce very different cups."
       />
-
-      <div className="container mx-auto px-4 py-16">
-        <Tabs defaultValue="beginner" className="w-full">
-          <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="beginner">Beginner</TabsTrigger>
-            <TabsTrigger value="light">Light Roast</TabsTrigger>
-            <TabsTrigger value="medium">Medium Roast</TabsTrigger>
-            <TabsTrigger value="dark">Dark Roast</TabsTrigger>
+      <div className="brew-shell index-page">
+        <Tabs defaultValue="beginner">
+          <TabsList className="roast-tabs" aria-label="Roast level">
+            {groups.map((group) => (
+              <TabsTrigger value={group} key={group}>
+                {group === 'beginner'
+                  ? 'Beginner'
+                  : group[0].toUpperCase() + group.slice(1) + ' Roast'}
+              </TabsTrigger>
+            ))}
           </TabsList>
-
-          <TabsContent value="beginner" className="mt-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {beginnerRecs.map((coffee, index) => (
-                <motion.div
-                  key={coffee.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  whileHover={{ y: -5, transition: { duration: 0.2 } }}
-                >
-                  <Card className="h-full hover-glow">
-                    <CardHeader>
-                      <div className="flex items-start justify-between gap-2 mb-2">
-                        <Badge className={acidityColors[coffee.acidity]}>
-                          {coffee.acidity} acidity
-                        </Badge>
-                        <Badge variant="outline" className={bodyColors[coffee.body]}>
-                          {coffee.body} body
-                        </Badge>
-                      </div>
-                      <CardTitle className="text-xl">{coffee.name}</CardTitle>
-                      <CardDescription className="flex items-center gap-1">
-                        <MapPin className="h-3 w-3" />
-                        {coffee.origin}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                      <p className="text-sm text-muted-foreground">{coffee.description}</p>
-                      
-                      <div>
-                        <p className="text-sm font-medium mb-2">Flavor Profile:</p>
-                        <div className="flex flex-wrap gap-2">
-                          {coffee.flavorProfile.map((flavor, i) => (
-                            <Badge key={i} variant="secondary" className="text-xs">
-                              {flavor}
-                            </Badge>
+          {groups.map((group) => (
+            <TabsContent key={group} value={group}>
+              <ul className="print-grid">
+                {(group === 'beginner'
+                  ? getBeginnerRecommendations()
+                  : getRecommendationsByRoast(group)
+                ).map((coffee) => (
+                  <li key={coffee.id}>
+                    <Link href={'/recipes/' + methods[coffee.roast]} prefetch={false}>
+                      <div className="roast-sample" aria-hidden="true">
+                        <svg viewBox="0 0 200 92">
+                          {['light', 'medium', 'dark'].map((roast, i) => (
+                            <g key={roast} transform={`translate(${42 + i * 58} 44) rotate(27)`}>
+                              <ellipse
+                                rx="20"
+                                ry="29"
+                                fill={['#be763b', '#854126', '#48281d'][i]}
+                                stroke="#381f15"
+                                strokeWidth="2"
+                              />
+                              <path
+                                d="M0-27C-18-7 20 6 0 27"
+                                fill="none"
+                                stroke="#edba7e"
+                                strokeWidth="3"
+                              />
+                              {coffee.roast === roast && (
+                                <ellipse
+                                  rx="25"
+                                  ry="36"
+                                  fill="none"
+                                  stroke="var(--pine)"
+                                  strokeWidth="3"
+                                />
+                              )}
+                            </g>
                           ))}
-                        </div>
+                        </svg>
                       </div>
-
-                      <div>
-                        <p className="text-sm font-medium mb-2">Best For:</p>
-                        <ul className="text-sm text-muted-foreground space-y-1">
-                          {coffee.bestFor.map((item, i) => (
-                            <li key={i} className="flex items-start gap-2">
-                              <span className="text-coffee-gold mt-1">•</span>
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
-          </TabsContent>
-
-          <TabsContent value="light" className="mt-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {lightRoasts.map((coffee, index) => (
-                <motion.div
-                  key={coffee.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  whileHover={{ y: -5, transition: { duration: 0.2 } }}
-                >
-                  <Card className="h-full hover-glow">
-                    <CardHeader>
-                      <div className="flex items-start justify-between gap-2 mb-2">
-                        <Badge className={acidityColors[coffee.acidity]}>
-                          {coffee.acidity} acidity
-                        </Badge>
-                        <Badge variant="outline" className={bodyColors[coffee.body]}>
-                          {coffee.body} body
-                        </Badge>
-                      </div>
-                      <CardTitle className="text-xl">{coffee.name}</CardTitle>
-                      <CardDescription className="flex items-center gap-1">
-                        <MapPin className="h-3 w-3" />
-                        {coffee.origin}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                      <p className="text-sm text-muted-foreground">{coffee.description}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {coffee.flavorProfile.map((flavor, i) => (
-                          <Badge key={i} variant="secondary" className="text-xs">
-                            {flavor}
-                          </Badge>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
-          </TabsContent>
-
-          <TabsContent value="medium" className="mt-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {mediumRoasts.map((coffee, index) => (
-                <motion.div
-                  key={coffee.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  whileHover={{ y: -5, transition: { duration: 0.2 } }}
-                >
-                  <Card className="h-full hover-glow">
-                    <CardHeader>
-                      <div className="flex items-start justify-between gap-2 mb-2">
-                        <Badge className={acidityColors[coffee.acidity]}>
-                          {coffee.acidity} acidity
-                        </Badge>
-                        <Badge variant="outline" className={bodyColors[coffee.body]}>
-                          {coffee.body} body
-                        </Badge>
-                      </div>
-                      <CardTitle className="text-xl">{coffee.name}</CardTitle>
-                      <CardDescription className="flex items-center gap-1">
-                        <MapPin className="h-3 w-3" />
-                        {coffee.origin}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                      <p className="text-sm text-muted-foreground">{coffee.description}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {coffee.flavorProfile.map((flavor, i) => (
-                          <Badge key={i} variant="secondary" className="text-xs">
-                            {flavor}
-                          </Badge>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
-          </TabsContent>
-
-          <TabsContent value="dark" className="mt-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {darkRoasts.map((coffee, index) => (
-                <motion.div
-                  key={coffee.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  whileHover={{ y: -5, transition: { duration: 0.2 } }}
-                >
-                  <Card className="h-full hover-glow">
-                    <CardHeader>
-                      <div className="flex items-start justify-between gap-2 mb-2">
-                        <Badge className={acidityColors[coffee.acidity]}>
-                          {coffee.acidity} acidity
-                        </Badge>
-                        <Badge variant="outline" className={bodyColors[coffee.body]}>
-                          {coffee.body} body
-                        </Badge>
-                      </div>
-                      <CardTitle className="text-xl">{coffee.name}</CardTitle>
-                      <CardDescription className="flex items-center gap-1">
-                        <MapPin className="h-3 w-3" />
-                        {coffee.origin}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                      <p className="text-sm text-muted-foreground">{coffee.description}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {coffee.flavorProfile.map((flavor, i) => (
-                          <Badge key={i} variant="secondary" className="text-xs">
-                            {flavor}
-                          </Badge>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
-          </TabsContent>
+                      <span className="brew-tag">
+                        {coffee.roast} roast · {coffee.body} body
+                      </span>
+                      <h2>{coffee.name}</h2>
+                      <p>{coffee.flavorProfile.join(' · ')}</p>
+                      <span>Try a recipe →</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </TabsContent>
+          ))}
         </Tabs>
       </div>
-    </div>
+    </main>
   );
 }
-

@@ -37,7 +37,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Guided brewing and release checks
 
-The active website is the Next.js app. The earlier standalone design in `concept/` is a historical prototype, outside the production routes.
+The active website is the Next.js app. See the [illustrated field guide implementation plan](docs/field-guide-plan.md) for the page structure, editorial decisions and acceptance criteria. The earlier standalone design in `concept/` is a historical prototype, outside the production routes.
 
 Use Node 24. Run `npm ci`, then `npx playwright install --with-deps chromium firefox webkit` on a fresh runner. Run `npm run dev` for development. The main guided experience is at `/recipes/glass-pour-over`. Set `SITE_URL` to the production HTTPS origin before building to emit canonical recipe links and the sitemap. Without a configured origin, the sitemap is empty and no canonical domain is assumed. Keep analytics credentials out of automated tests.
 
@@ -52,7 +52,7 @@ Recipe details are statically generated. Search, filters and pagination run on t
 
 ### Release evidence
 
-The command audits dependencies (high and critical block), lints, runs Jest, builds the Cloudflare package, type-checks and exercises the production Next.js standalone server on loopback port 3107. The browser projects cover Chromium, Firefox, WebKit and two mobile emulations. The Chromium inventory traverses recipe steps, levels and articles. Automated accessibility checks use axe. The desktop Chromium performance checks measure the home page, catalogue and every recipe after loading. The limits are under 245 KiB of encoded JavaScript, 450 KiB of encoded resources, 2.5 seconds for largest contentful paint and 0.1 for layout shift. Browser cache reuse and local networking affect these laboratory figures.
+The command audits dependencies (high and critical block), lints, runs Jest, builds the Cloudflare package, type-checks and exercises the production Next.js standalone server on loopback port 3107. The browser projects cover Chromium, Firefox, WebKit and two mobile emulations. The Chromium inventory traverses recipe steps, levels and articles. Automated accessibility checks use axe. The desktop Chromium performance checks measure the home page, Lab, Glossary, course index, first chapter, Field Notes index, catalogue and every recipe after loading. The limits are under 245 KiB of encoded JavaScript, 450 KiB of encoded resources, 2.5 seconds for largest contentful paint and 0.1 for layout shift. Browser cache reuse and local networking affect these laboratory figures.
 
 Inspect `artifacts/metrics.json`, `playwright-report/index.html` and the silent tour at `artifacts/coffee.gif` (440 × 300, at most 512 KiB). A failed test prevents GIF generation. A passing run does not replace checking real devices, assistive technology, audio by ear or production traffic. The CI artifact retention period is seven days. Recheck the dependency overrides when the test and build tools update their own versions.
 

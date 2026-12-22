@@ -31,12 +31,13 @@ function Cup({ iced, milk }: { iced: boolean; milk: boolean }) {
   );
 }
 
-function Glass({ id, stage }: { id: string; stage: string }) {
+type Pour = { grind: number; ratio: number; strength: number; speed: number };
+function Glass({ id, stage, pour }: { id: string; stage: string; pour?: Pour }) {
   const pressed = id === 'french-press';
   const cone = id === 'glass-pour-over';
   const empty = /Rinse|Level|Add grounds|Grind/.test(stage);
   const full = /drain|Pulse|Final|Share/.test(stage);
-  const height = full ? 370 : /Second/.test(stage) ? 406 : 428;
+  const height = pour ? 419 - (pour.ratio - 12) * 9 : full ? 370 : /Second/.test(stage) ? 406 : 428;
   if (id === 'v60-pour-over')
     return (
       <g>
@@ -73,7 +74,10 @@ function Glass({ id, stage }: { id: string; stage: string }) {
   if (id === 'beginner-drip')
     return (
       <g>
-        <path d="M210 451V98Q210 72 247 72H534Q569 72 569 117V164H310V429H564V464H210Z" fill="#46685b" />
+        <path
+          d="M210 451V98Q210 72 247 72H534Q569 72 569 117V164H310V429H564V464H210Z"
+          fill="#46685b"
+        />
         <rect x="311" y="152" width="244" height="32" rx="12" fill="#f0a743" />
         <circle cx="257" cy="122" r="18" fill="#ffdda1" />
         <path d="M523 262Q631 257 538 395" fill="none" strokeWidth="23" />
@@ -117,20 +121,23 @@ function Glass({ id, stage }: { id: string; stage: string }) {
       <g>
         <Cup
           iced={
-            ['cold-brew', 'iced-latte', 'iced-phin', 'cold-foam'].includes(id) || stage.includes('ice')
+            ['cold-brew', 'iced-latte', 'iced-phin', 'cold-foam'].includes(id) ||
+            stage.includes('ice')
           }
           milk={id !== 'espresso'}
         />
-        {['kopi', 'iced-phin'].includes(id) && !stage.includes('serve') && !stage.includes('ice') && (
-          <g>
-            <path
-              d="M281 272H519M307 150H493L477 270H323Z"
-              fill={id === 'kopi' ? '#f9e2ac' : '#a6bdb3'}
-            />
-            <ellipse cx="400" cy="150" rx="93" ry="15" fill="#62351f" />
-            <path d="M400 275v30" stroke="#69381e" strokeWidth="8" />
-          </g>
-        )}
+        {['kopi', 'iced-phin'].includes(id) &&
+          !stage.includes('serve') &&
+          !stage.includes('ice') && (
+            <g>
+              <path
+                d="M281 272H519M307 150H493L477 270H323Z"
+                fill={id === 'kopi' ? '#f9e2ac' : '#a6bdb3'}
+              />
+              <ellipse cx="400" cy="150" rx="93" ry="15" fill="#62351f" />
+              <path d="M400 275v30" stroke="#69381e" strokeWidth="8" />
+            </g>
+          )}
         {(id === 'espresso' || stage === 'Pull the shot') && !stage.includes('Taste') && (
           <g>
             <path d="M486 150L700 141" strokeWidth="30" />
@@ -167,7 +174,7 @@ function Glass({ id, stage }: { id: string; stage: string }) {
             height +
             'L531 422Q544 450 501 454Q400 467 299 454Q255 450 269 422Z'
           }
-          fill="#582811"
+          fill={pour ? `hsl(24 64% ${42 - pour.strength}%)` : '#582811'}
         />
       )}
       <path d="M292 422L341 337M277 162L319 237" stroke="#fff9e6" strokeWidth="11" />
@@ -175,7 +182,23 @@ function Glass({ id, stage }: { id: string; stage: string }) {
         <>
           <path d="M252 142L270 112L460 118L515 96L547 142L446 278H351Z" fill="#fff1ce" />
           <path d="M253 141Q400 180 547 141L446 278H351Z" fill="#e8d4a4" />
-          {!stage.includes('Rinse') && <ellipse cx="400" cy="147" rx="119" ry="14" fill="#69351a" />}
+          {pour && (
+            <g fill="#814729" stroke="none">
+              {Array.from({ length: 5 }, (_, row) =>
+                Array.from({ length: 13 - row * 2 }, (_, n) => (
+                  <circle
+                    key={row + '-' + n}
+                    cx={400 + (n - 6 + row) * 16}
+                    cy={173 + row * 16 + (n % 2) * 4}
+                    r={1.5 + pour.grind * 0.56}
+                  />
+                )),
+              )}
+            </g>
+          )}
+          {!stage.includes('Rinse') && (
+            <ellipse cx="400" cy="147" rx="119" ry="14" fill="#69351a" />
+          )}
         </>
       )}
       <path d="M330 254Q400 266 470 254L462 292L472 327Q400 339 328 327L337 292Z" fill="#cb7336" />
@@ -195,10 +218,12 @@ export function Illustration({
   id,
   stage = '',
   landscape = false,
+  simulation,
 }: {
   id: string;
   stage?: string;
   landscape?: boolean;
+  simulation?: Pour;
 }) {
   const pour = /pour|Pour|Rinse|Bloom|Pull/.test(stage);
   const shot = stage === 'Pull the shot';
@@ -238,7 +263,7 @@ export function Illustration({
         strokeWidth="6"
       >
         <ellipse cx="410" cy="463" rx="214" ry="31" fill="#251c1550" stroke="none" />
-        <Glass id={id} stage={stage} />
+        <Glass id={id} stage={stage} pour={simulation} />
         {stage.includes('milk') && stage.includes('Steam') && (
           <path d="M515 0v210l-93 126" stroke="#536963" strokeWidth="16" fill="none" />
         )}
@@ -246,7 +271,7 @@ export function Illustration({
           <path
             className="stream"
             stroke={stage === 'Pour milk' ? '#fffaf0' : shot ? '#823516' : '#fffbdf'}
-            strokeWidth="10"
+            strokeWidth={simulation ? 3 + simulation.speed * 1.4 : 10}
             d={shot ? 'M386 210V324M413 210V324' : 'M400 0V' + target}
           />
         )}

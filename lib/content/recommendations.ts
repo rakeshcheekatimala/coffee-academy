@@ -9,7 +9,7 @@ export const recommendations: CoffeeRecommendation[] = [
     flavorProfile: ['Nutty', 'Chocolatey', 'Caramel', 'Smooth'],
     acidity: 'low',
     body: 'medium',
-    description: 'A classic, balanced coffee that\'s perfect for beginners. Smooth and easy-drinking with comforting nutty and chocolatey flavors. Low acidity makes it gentle on the stomach.',
+    description: 'A classic, balanced coffee that\'s perfect for beginners. Smooth and easy-drinking with comforting nutty and chocolatey flavors.',
     bestFor: [
       'First-time coffee drinkers',
       'Those who prefer smooth, balanced flavors',

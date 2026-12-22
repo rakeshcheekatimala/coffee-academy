@@ -58,14 +58,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const relatedArticles = getRelatedArticles(article.id, 3);
 
   return (
-    <div className="min-h-screen">
-      <div className="article-shell">
-        <ArticleContent article={article} relatedArticles={relatedArticles} />
-      </div>
-    </div>
+    <main className="min-h-screen">
+      <ArticleContent article={article} relatedArticles={relatedArticles} />
+    </main>
   );
 }
-
-
-
-

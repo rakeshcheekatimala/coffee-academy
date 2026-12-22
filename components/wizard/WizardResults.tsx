@@ -1,22 +1,20 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { 
-  Coffee, 
-  UtensilsCrossed, 
-  BookOpen, 
-  Sparkles, 
-  ChevronRight, 
+import {
+  Coffee,
+  UtensilsCrossed,
+  BookOpen,
+  ChevronRight,
   Save,
   RotateCcw,
-  Lightbulb
+  Lightbulb,
 } from 'lucide-react';
 import Link from 'next/link';
 import { WizardPreferences, CoffeeRecommendation, Recipe, Equipment } from '@/lib/types';
-import { RecipeCard } from '@/components/shared/RecipeCard';
+import { Shelf } from '@/components/brew/Shelf';
 import { EquipmentCard } from '@/components/shared/EquipmentCard';
 import { trackCTAClick } from '@/lib/utils/analytics';
 
@@ -39,43 +37,11 @@ export function WizardResults({
   onReset,
   onSavePreferences,
 }: WizardResultsProps) {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 },
-  };
-
   return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="space-y-12"
-    >
-      {/* Header */}
-      <motion.div variants={itemVariants} className="text-center">
-        <div className="result-mark mb-6">
-          <span>01</span>
-          <Sparkles className="w-7 h-7" />
-        </div>
-        <h2 className="text-3xl md:text-4xl font-bold text-coffee-dark mb-4" style={{ fontFamily: 'Georgia, serif' }}>
-          Your Perfect Coffee Match
-        </h2>
-        <p className="text-lg text-coffee-medium/80 max-w-2xl mx-auto">
-          Based on your preferences, here are our personalized recommendations to start your coffee journey.
-        </p>
-      </motion.div>
-
+    <div className="space-y-10">
       {/* Preference summary */}
-      <motion.div variants={itemVariants}>
-        <Card className="bg-amber-50/50 border-amber-200/50">
+      <div>
+        <Card className="">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
               <span className="text-amber-600">Your Preferences</span>
@@ -83,19 +49,19 @@ export function WizardResults({
           </CardHeader>
           <CardContent>
             <div className="flex flex-wrap gap-2">
-              <Badge variant="secondary" className="bg-amber-100 text-amber-800">
+              <Badge variant="secondary" className="bg-muted text-foreground">
                 {preferences.experience} level
               </Badge>
-              <Badge variant="secondary" className="bg-amber-100 text-amber-800">
+              <Badge variant="secondary" className="bg-muted text-foreground">
                 {preferences.intensity} intensity
               </Badge>
-              <Badge variant="secondary" className="bg-amber-100 text-amber-800">
+              <Badge variant="secondary" className="bg-muted text-foreground">
                 {preferences.roastLevel} roast
               </Badge>
-              <Badge variant="secondary" className="bg-amber-100 text-amber-800">
+              <Badge variant="secondary" className="bg-muted text-foreground">
                 {preferences.brewingTime} brew time
               </Badge>
-              <Badge variant="secondary" className="bg-amber-100 text-amber-800">
+              <Badge variant="secondary" className="bg-muted text-foreground">
                 {preferences.caffeineLevel} caffeine
               </Badge>
               {preferences.flavorNotes.slice(0, 3).map((note) => (
@@ -106,13 +72,13 @@ export function WizardResults({
             </div>
           </CardContent>
         </Card>
-      </motion.div>
+      </div>
 
       {/* Coffee Recommendations */}
       {coffees.length > 0 && (
-        <motion.section variants={itemVariants}>
+        <section>
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center">
               <Coffee className="w-5 h-5 text-amber-600" />
             </div>
             <div>
@@ -121,13 +87,8 @@ export function WizardResults({
             </div>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {coffees.map((coffee, index) => (
-              <motion.div
-                key={coffee.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-              >
+            {coffees.map((coffee) => (
+              <div key={coffee.id}>
                 <Card className="h-full hover:shadow-lg transition-shadow">
                   <CardHeader>
                     <div className="flex items-start justify-between">
@@ -135,12 +96,14 @@ export function WizardResults({
                         <CardTitle className="text-lg">{coffee.name}</CardTitle>
                         <CardDescription>{coffee.origin}</CardDescription>
                       </div>
-                      <Badge 
+                      <Badge
                         variant="secondary"
                         className={
-                          coffee.roast === 'light' ? 'bg-yellow-100 text-yellow-800' :
-                          coffee.roast === 'medium' ? 'bg-orange-100 text-orange-800' :
-                          'bg-amber-900 text-amber-100'
+                          coffee.roast === 'light'
+                            ? 'bg-yellow-100 text-yellow-800'
+                            : coffee.roast === 'medium'
+                              ? 'bg-orange-100 text-orange-800'
+                              : 'bg-amber-900 text-amber-100'
                         }
                       >
                         {coffee.roast}
@@ -168,42 +131,48 @@ export function WizardResults({
                     </div>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </div>
             ))}
           </div>
           <div className="mt-4 text-center">
             <Button variant="ghost" asChild>
-              <Link 
+              <Link
                 href="/recommendations"
-                onClick={() => trackCTAClick('View All Coffee Recommendations', 'wizard_results', '/recommendations')}
+                onClick={() =>
+                  trackCTAClick(
+                    'View All Coffee Recommendations',
+                    'wizard_results',
+                    '/recommendations',
+                  )
+                }
               >
                 View All Coffee Recommendations <ChevronRight className="ml-1 h-4 w-4" />
               </Link>
             </Button>
           </div>
-        </motion.section>
+        </section>
       )}
 
       {/* Brewing Recipes */}
       {recipes.length > 0 && (
-        <motion.section variants={itemVariants}>
+        <section>
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
-              <BookOpen className="w-5 h-5 text-blue-600" />
+            <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center">
+              <BookOpen className="w-5 h-5 text-primary" />
             </div>
             <div>
               <h3 className="text-xl font-bold text-coffee-dark">Recommended Recipes</h3>
-              <p className="text-sm text-coffee-medium/70">Brewing methods suited to your preferences</p>
+              <p className="text-sm text-coffee-medium/70">
+                Brewing methods suited to your preferences
+              </p>
             </div>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {recipes.map((recipe, index) => (
-              <RecipeCard key={recipe.id} recipe={recipe} index={index} />
-            ))}
+          <div className="brew-shell plan-shelf">
+            <Shelf items={recipes} />
           </div>
           <div className="mt-4 text-center">
             <Button variant="ghost" asChild>
-              <Link 
+              <Link
                 href="/recipes"
                 onClick={() => trackCTAClick('Browse All Recipes', 'wizard_results', '/recipes')}
               >
@@ -211,19 +180,21 @@ export function WizardResults({
               </Link>
             </Button>
           </div>
-        </motion.section>
+        </section>
       )}
 
       {/* Equipment Recommendations */}
       {equipment.length > 0 && (
-        <motion.section variants={itemVariants}>
+        <section>
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center">
               <UtensilsCrossed className="w-5 h-5 text-emerald-600" />
             </div>
             <div>
               <h3 className="text-xl font-bold text-coffee-dark">Recommended Equipment</h3>
-              <p className="text-sm text-coffee-medium/70">Gear that fits your budget and skill level</p>
+              <p className="text-sm text-coffee-medium/70">
+                Gear that fits your budget and skill level
+              </p>
             </div>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -231,15 +202,15 @@ export function WizardResults({
               <EquipmentCard key={item.id} equipment={item} index={index} />
             ))}
           </div>
-        </motion.section>
+        </section>
       )}
 
       {/* Tips */}
       {tips.length > 0 && (
-        <motion.section variants={itemVariants}>
-          <Card className="bg-gradient-to-br from-amber-50 to-orange-50 border-amber-200/50">
+        <section>
+          <Card className="">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-amber-800">
+              <CardTitle className="flex items-center gap-2 text-foreground">
                 <Lightbulb className="w-5 h-5" />
                 Tips for You
               </CardTitle>
@@ -247,32 +218,23 @@ export function WizardResults({
             <CardContent>
               <ul className="space-y-3">
                 {tips.map((tip, index) => (
-                  <motion.li
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.5 + index * 0.1 }}
-                    className="flex items-start gap-3"
-                  >
-                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-amber-200 text-amber-800 text-sm flex items-center justify-center font-medium">
+                  <li key={index} className="flex items-start gap-3">
+                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-muted text-foreground text-sm flex items-center justify-center font-medium">
                       {index + 1}
                     </span>
-                    <span className="text-amber-900/80">{tip}</span>
-                  </motion.li>
+                    <span className="text-foreground">{tip}</span>
+                  </li>
                 ))}
               </ul>
             </CardContent>
           </Card>
-        </motion.section>
+        </section>
       )}
 
       {/* Actions */}
-      <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
+      <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
         {onSavePreferences && (
-          <Button 
-            onClick={onSavePreferences}
-            className="bg-amber-600 hover:bg-amber-500"
-          >
+          <Button onClick={onSavePreferences} className="">
             <Save className="mr-2 h-4 w-4" />
             Save My Preferences
           </Button>
@@ -282,17 +244,14 @@ export function WizardResults({
           Start Over
         </Button>
         <Button variant="ghost" asChild>
-          <Link 
+          <Link
             href="/levels"
             onClick={() => trackCTAClick('Continue Learning', 'wizard_results', '/levels')}
           >
             Continue Learning <ChevronRight className="ml-1 h-4 w-4" />
           </Link>
         </Button>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }
-
-
-

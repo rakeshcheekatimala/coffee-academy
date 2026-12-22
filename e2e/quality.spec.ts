@@ -28,7 +28,16 @@ test('release budgets, headers, discoverability and accessibility', async ({ pag
       telemetry.lcp = list.getEntries().at(-1)?.startTime || 0;
     }).observe({ type: 'largest-contentful-paint', buffered: true });
   });
-  for (const path of ['/', '/recipes', ...recipes.map((r) => '/recipes/' + r.id)]) {
+  for (const path of [
+    '/',
+    '/lab',
+    '/glossary',
+    '/levels',
+    '/levels/1',
+    '/articles',
+    '/recipes',
+    ...recipes.map((r) => '/recipes/' + r.id),
+  ]) {
     const response = await page.goto(path);
     expect(response?.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
     expect(response?.headers()['x-content-type-options']).toBe('nosniff');
@@ -85,15 +94,14 @@ test('record verified tour', async ({ page }) => {
   test.setTimeout(60000);
   let frame = 0;
   const snap = async () => {
-    if (await page.locator('.page-hero-copy').count())
-      await expect(page.locator('.page-hero-copy')).toHaveCSS('opacity', '1');
+    await page.evaluate(() => document.fonts.ready);
     await page.screenshot({
       path: 'artifacts/frames/' + String(++frame).padStart(2, '0') + '.png',
       animations: 'disabled',
     });
   };
   await page.goto('/');
-  await expect(page.getByLabel('Choose country')).toHaveValue('SG');
+  await expect(page.locator('.morning h1')).toContainText('seed to sip');
   await snap();
   await page.getByText('Brew with me').click();
   await page.getByLabel('Full screen', { exact: true }).click();
@@ -117,6 +125,7 @@ test('record verified tour', async ({ page }) => {
   await snap();
   for (const path of [
     'levels',
+    'levels/1',
     'articles',
     'glossary',
     'quiz',
@@ -128,26 +137,14 @@ test('record verified tour', async ({ page }) => {
   ]) {
     await page.goto('/' + path);
     await expect(page.locator('h1').first()).toBeVisible();
+    if (path === 'levels/1') await page.locator('.lesson-cover summary').click();
     if (path === 'lab') await page.getByTestId('control-grind').press('End');
     if (path === 'glossary') await page.getByLabel('Search glossary').fill('aroma');
     if (path === 'recommendations') await page.getByRole('tab', { name: 'Dark Roast' }).click();
     if (path === 'articles') await page.getByLabel('Search articles').fill('grind size');
     if (path === 'quiz') await page.locator('[data-slot=card-content] button').first().click();
     if (path === 'wizard') await page.getByRole('button', { name: /Complete Beginner/ }).click();
-    await page.evaluate(() => {
-      const el = document.querySelector('.page-hero, .lab-workbench');
-      if (el)
-        window.scrollTo({
-          top:
-            el.getBoundingClientRect().top +
-            scrollY +
-            (el.matches('.page-hero') ? el.clientHeight : 0) -
-            80,
-          behavior: 'instant',
-        });
-    });
-    // Allow the illustration or content to finish its entrance before taking the GIF frame.
-    await page.waitForTimeout(1100);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await snap();
   }
 });
@@ -201,9 +198,11 @@ test('silent, private, narrow and reduced-motion fallback', async ({ page }) => 
       },
     });
   });
-  await page.goto('/');
+  await page.goto('/recipes');
+  await page.locator('.places summary').click();
   await page.getByLabel('Choose country').selectOption('world');
   await expect(page.getByLabel('Choose country')).toHaveValue('world');
+  await page.goto('/');
   await page.getByText('Brew with me').click();
   await expect(page.locator('.stream')).toHaveCSS('animation-name', 'none');
   await expect(page.locator('.motion-toggle')).toHaveCSS('display', 'none');
@@ -296,4 +295,62 @@ test('audio is opt-in, emits a signal and closes on navigation', async ({ page }
   await expect.poll(() => page.evaluate(() => Reflect.get(window, 'audible')())).toBe(true);
   await page.getByText('All recipes', { exact: true }).click();
   await expect.poll(states).toEqual(['closed']);
+});
+
+test('dark theme reflows at 320px, lessons survive blocked storage and WebGL is optional', async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw Error('Blocked');
+      },
+    });
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  for (const path of [
+    '/',
+    '/levels',
+    '/levels/1',
+    '/levels/6',
+    '/glossary',
+    '/lab',
+    '/articles',
+    '/articles/how-grind-size-affects-taste',
+    '/recipes',
+    '/quiz',
+    '/wizard',
+    '/recommendations',
+    '/explore',
+    '/brew-of-the-week',
+  ]) {
+    await page.goto(path);
+    await expect(page.locator('main h1')).toHaveCount(1);
+    if (path === '/levels/1') {
+      await page.getByText('Mark chapter complete').click();
+      await expect(page.getByText(/Progress could not be saved/)).toBeVisible();
+    }
+    if (path === '/lab') {
+      await page.getByRole('button', { name: 'Bright', exact: true }).click();
+      await expect(page.getByTestId('extraction-value')).toContainText('Under-extracted');
+      await page.locator('.dials summary').click();
+    }
+    expect
+      .soft(await page.evaluate(() => document.documentElement.scrollWidth), path)
+      .toBeLessThanOrEqual(320);
+    if (['/', '/lab', '/levels/1', '/glossary', '/recipes'].includes(path)) {
+      const result = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect
+        .soft(
+          result.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+          path,
+        )
+        .toEqual([]);
+    }
+  }
 });

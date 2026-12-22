@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { ProgressBar } from '@/components/shared/ProgressBar';
 import { WizardResults } from '@/components/wizard/WizardResults';
-import { motion, AnimatePresence } from 'framer-motion';
+
 import { getAllEquipment } from '@/lib/content/equipment';
 import { getAllRecommendations } from '@/lib/content/recommendations';
 import type { Recipe } from '@/lib/types';
@@ -32,12 +32,27 @@ const wizardSteps: WizardStep[] = [
   {
     id: 'experience',
     question: "What's your experience level with coffee?",
-    description: "This helps us tailor recommendations to your skill level",
+    description: 'This helps us tailor recommendations to your skill level',
     type: 'single',
     options: [
-      { id: 'beginner', label: 'Complete Beginner', value: 'beginner', description: "I'm just starting my coffee journey" },
-      { id: 'intermediate', label: 'Some Experience', value: 'intermediate', description: "I've made coffee before and want to learn more" },
-      { id: 'advanced', label: 'Coffee Enthusiast', value: 'advanced', description: 'I know the basics and want to perfect my craft' },
+      {
+        id: 'beginner',
+        label: 'Complete Beginner',
+        value: 'beginner',
+        description: "I'm just starting my coffee journey",
+      },
+      {
+        id: 'intermediate',
+        label: 'Some Experience',
+        value: 'intermediate',
+        description: "I've made coffee before and want to learn more",
+      },
+      {
+        id: 'advanced',
+        label: 'Coffee Enthusiast',
+        value: 'advanced',
+        description: 'I know the basics and want to perfect my craft',
+      },
     ],
   },
   {
@@ -46,9 +61,19 @@ const wizardSteps: WizardStep[] = [
     description: 'This affects the brewing methods and coffee types we recommend',
     type: 'single',
     options: [
-      { id: 'mild', label: 'Mild & Smooth', value: 'mild', description: 'Light, easy-drinking coffee' },
+      {
+        id: 'mild',
+        label: 'Mild & Smooth',
+        value: 'mild',
+        description: 'Light, easy-drinking coffee',
+      },
       { id: 'medium', label: 'Balanced', value: 'medium', description: 'A good middle ground' },
-      { id: 'strong', label: 'Bold & Intense', value: 'strong', description: 'Full-bodied, powerful flavor' },
+      {
+        id: 'strong',
+        label: 'Bold & Intense',
+        value: 'strong',
+        description: 'Full-bodied, powerful flavor',
+      },
     ],
   },
   {
@@ -57,12 +82,42 @@ const wizardSteps: WizardStep[] = [
     description: 'Select all that sound delicious (pick at least one)',
     type: 'multiple',
     options: [
-      { id: 'fruity', label: 'Fruity & Bright', value: 'fruity', description: 'Berry, citrus, tropical notes' },
-      { id: 'chocolatey', label: 'Chocolatey', value: 'chocolatey', description: 'Dark chocolate, cocoa notes' },
-      { id: 'nutty', label: 'Nutty & Caramel', value: 'nutty', description: 'Almond, hazelnut, caramel' },
-      { id: 'floral', label: 'Floral & Tea-like', value: 'floral', description: 'Jasmine, bergamot, delicate' },
-      { id: 'earthy', label: 'Earthy & Spicy', value: 'earthy', description: 'Cedar, tobacco, spice notes' },
-      { id: 'sweet', label: 'Sweet & Smooth', value: 'sweet', description: 'Honey, vanilla, smooth finish' },
+      {
+        id: 'fruity',
+        label: 'Fruity & Bright',
+        value: 'fruity',
+        description: 'Berry, citrus, tropical notes',
+      },
+      {
+        id: 'chocolatey',
+        label: 'Chocolatey',
+        value: 'chocolatey',
+        description: 'Dark chocolate, cocoa notes',
+      },
+      {
+        id: 'nutty',
+        label: 'Nutty & Caramel',
+        value: 'nutty',
+        description: 'Almond, hazelnut, caramel',
+      },
+      {
+        id: 'floral',
+        label: 'Floral & Tea-like',
+        value: 'floral',
+        description: 'Jasmine, bergamot, delicate',
+      },
+      {
+        id: 'earthy',
+        label: 'Earthy & Spicy',
+        value: 'earthy',
+        description: 'Cedar, tobacco, spice notes',
+      },
+      {
+        id: 'sweet',
+        label: 'Sweet & Smooth',
+        value: 'sweet',
+        description: 'Honey, vanilla, smooth finish',
+      },
     ],
   },
   {
@@ -71,10 +126,25 @@ const wizardSteps: WizardStep[] = [
     description: 'Roast level significantly affects flavor',
     type: 'single',
     options: [
-      { id: 'light', label: 'Light Roast', value: 'light', description: 'Bright, acidic, origin flavors shine' },
-      { id: 'medium', label: 'Medium Roast', value: 'medium', description: 'Balanced, versatile, most popular' },
+      {
+        id: 'light',
+        label: 'Light Roast',
+        value: 'light',
+        description: 'Bright, acidic, origin flavors shine',
+      },
+      {
+        id: 'medium',
+        label: 'Medium Roast',
+        value: 'medium',
+        description: 'Balanced, versatile, most popular',
+      },
       { id: 'dark', label: 'Dark Roast', value: 'dark', description: 'Bold, smoky, less acidic' },
-      { id: 'any', label: 'No Preference', value: 'any', description: "I'm open to trying anything" },
+      {
+        id: 'any',
+        label: 'No Preference',
+        value: 'any',
+        description: "I'm open to trying anything",
+      },
     ],
   },
   {
@@ -83,9 +153,24 @@ const wizardSteps: WizardStep[] = [
     description: 'Different methods have different time requirements',
     type: 'single',
     options: [
-      { id: 'quick', label: 'Quick (1-2 minutes)', value: 'quick', description: 'AeroPress, espresso, instant' },
-      { id: 'moderate', label: 'Moderate (3-5 minutes)', value: 'moderate', description: 'Pour-over, French press' },
-      { id: 'patient', label: "I Don't Mind Waiting", value: 'patient', description: 'Cold brew, slow methods' },
+      {
+        id: 'quick',
+        label: 'Quick (1-2 minutes)',
+        value: 'quick',
+        description: 'AeroPress, espresso, instant',
+      },
+      {
+        id: 'moderate',
+        label: 'Moderate (3-5 minutes)',
+        value: 'moderate',
+        description: 'Pour-over, French press',
+      },
+      {
+        id: 'patient',
+        label: "I Don't Mind Waiting",
+        value: 'patient',
+        description: 'Cold brew, slow methods',
+      },
     ],
   },
   {
@@ -94,8 +179,18 @@ const wizardSteps: WizardStep[] = [
     description: 'This helps us recommend appropriate brewing methods',
     type: 'single',
     options: [
-      { id: 'low', label: 'Low Caffeine', value: 'low', description: 'Decaf or lower caffeine options' },
-      { id: 'regular', label: 'Regular', value: 'regular', description: 'Standard caffeine levels' },
+      {
+        id: 'low',
+        label: 'Low Caffeine',
+        value: 'low',
+        description: 'Decaf or lower caffeine options',
+      },
+      {
+        id: 'regular',
+        label: 'Regular',
+        value: 'regular',
+        description: 'Standard caffeine levels',
+      },
       { id: 'high', label: 'Extra Caffeine', value: 'high', description: 'Maximum energy boost' },
     ],
   },
@@ -105,12 +200,37 @@ const wizardSteps: WizardStep[] = [
     description: 'Different regions produce distinct flavor profiles',
     type: 'multiple',
     options: [
-      { id: 'brazil', label: 'Brazil', value: 'Brazil', description: 'Nutty, chocolatey, low acidity' },
-      { id: 'colombia', label: 'Colombia', value: 'Colombia', description: 'Balanced, caramel, mild fruit' },
-      { id: 'ethiopia', label: 'Ethiopia', value: 'Ethiopia', description: 'Fruity, floral, wine-like' },
-      { id: 'guatemala', label: 'Guatemala', value: 'Guatemala', description: 'Chocolatey, nutty, citrus' },
+      {
+        id: 'brazil',
+        label: 'Brazil',
+        value: 'Brazil',
+        description: 'Nutty, chocolatey, low acidity',
+      },
+      {
+        id: 'colombia',
+        label: 'Colombia',
+        value: 'Colombia',
+        description: 'Balanced, caramel, mild fruit',
+      },
+      {
+        id: 'ethiopia',
+        label: 'Ethiopia',
+        value: 'Ethiopia',
+        description: 'Fruity, floral, wine-like',
+      },
+      {
+        id: 'guatemala',
+        label: 'Guatemala',
+        value: 'Guatemala',
+        description: 'Chocolatey, nutty, citrus',
+      },
       { id: 'kenya', label: 'Kenya', value: 'Kenya', description: 'Bright, fruity, complex' },
-      { id: 'indonesia', label: 'Indonesia', value: 'Sumatra, Indonesia', description: 'Earthy, bold, full body' },
+      {
+        id: 'indonesia',
+        label: 'Indonesia',
+        value: 'Sumatra, Indonesia',
+        description: 'Earthy, bold, full body',
+      },
       { id: 'any', label: 'No Preference', value: 'any', description: "I'm open to any origin" },
     ],
   },
@@ -120,8 +240,18 @@ const wizardSteps: WizardStep[] = [
     description: 'Great coffee is possible at any budget',
     type: 'single',
     options: [
-      { id: 'budget', label: 'Budget ($20-50)', value: 'budget', description: 'Affordable essentials' },
-      { id: 'mid-range', label: 'Mid-range ($50-200)', value: 'mid-range', description: 'Quality equipment' },
+      {
+        id: 'budget',
+        label: 'Budget ($20-50)',
+        value: 'budget',
+        description: 'Affordable essentials',
+      },
+      {
+        id: 'mid-range',
+        label: 'Mid-range ($50-200)',
+        value: 'mid-range',
+        description: 'Quality equipment',
+      },
       { id: 'premium', label: 'Premium ($200+)', value: 'premium', description: 'Top-tier gear' },
     ],
   },
@@ -151,29 +281,30 @@ export default function Wizard({ allRecipes }: { allRecipes: Recipe[] }) {
 
   const currentStepData = wizardSteps[currentStep];
 
-  const handleSingleSelect = useCallback((value: string) => {
-    const stepId = currentStepData.id as keyof WizardPreferences;
-    trackWizardStep(currentStep + 1, stepId, value);
-    setPreferences(prev => ({ ...prev, [stepId]: value }));
+  const handleSingleSelect = useCallback(
+    (value: string) => {
+      const stepId = currentStepData.id as keyof WizardPreferences;
+      trackWizardStep(currentStep + 1, stepId, value);
+      setPreferences((prev) => ({ ...prev, [stepId]: value }));
 
-    // Auto-advance for single select
-    if (currentStep < wizardSteps.length - 1) {
-      setTimeout(() => setCurrentStep(prev => prev + 1), 300);
-    } else {
-      trackWizardComplete({ ...preferences, [stepId]: value });
-      setTimeout(() => setShowResults(true), 300);
-    }
-  }, [currentStep, currentStepData.id, preferences]);
+      // Auto-advance for single select
+      if (currentStep < wizardSteps.length - 1) {
+        setTimeout(() => setCurrentStep((prev) => prev + 1), 300);
+      } else {
+        trackWizardComplete({ ...preferences, [stepId]: value });
+        setTimeout(() => setShowResults(true), 300);
+      }
+    },
+    [currentStep, currentStepData.id, preferences],
+  );
 
   const handleMultiSelect = useCallback((value: string) => {
-    setMultiSelectValues(prev => {
+    setMultiSelectValues((prev) => {
       if (value === 'any') {
         return prev.includes('any') ? [] : ['any'];
       }
-      const filtered = prev.filter(v => v !== 'any');
-      return filtered.includes(value)
-        ? filtered.filter(v => v !== value)
-        : [...filtered, value];
+      const filtered = prev.filter((v) => v !== 'any');
+      return filtered.includes(value) ? filtered.filter((v) => v !== value) : [...filtered, value];
     });
   }, []);
 
@@ -181,11 +312,11 @@ export default function Wizard({ allRecipes }: { allRecipes: Recipe[] }) {
     const stepId = currentStepData.id as keyof WizardPreferences;
     const values = multiSelectValues.length > 0 ? multiSelectValues : ['any'];
     trackWizardStep(currentStep + 1, stepId, values);
-    setPreferences(prev => ({ ...prev, [stepId]: values }));
+    setPreferences((prev) => ({ ...prev, [stepId]: values }));
     setMultiSelectValues([]);
 
     if (currentStep < wizardSteps.length - 1) {
-      setCurrentStep(prev => prev + 1);
+      setCurrentStep((prev) => prev + 1);
     } else {
       trackWizardComplete({ ...preferences, [stepId]: values });
       setShowResults(true);
@@ -195,7 +326,7 @@ export default function Wizard({ allRecipes }: { allRecipes: Recipe[] }) {
   const handleBack = useCallback(() => {
     if (currentStep > 0) {
       setMultiSelectValues([]);
-      setCurrentStep(prev => prev - 1);
+      setCurrentStep((prev) => prev - 1);
     }
   }, [currentStep]);
 
@@ -213,7 +344,7 @@ export default function Wizard({ allRecipes }: { allRecipes: Recipe[] }) {
     const allEquipment = getAllEquipment();
 
     // Filter coffees
-    let filteredCoffees = allCoffees.filter(coffee => {
+    let filteredCoffees = allCoffees.filter((coffee) => {
       // Roast level filter
       if (preferences.roastLevel !== 'any' && coffee.roast !== preferences.roastLevel) {
         return false;
@@ -221,7 +352,7 @@ export default function Wizard({ allRecipes }: { allRecipes: Recipe[] }) {
 
       // Origin filter
       if (preferences.beanOrigin.length > 0 && !preferences.beanOrigin.includes('any')) {
-        if (!preferences.beanOrigin.some(origin => coffee.origin.includes(origin))) {
+        if (!preferences.beanOrigin.some((origin) => coffee.origin.includes(origin))) {
           return false;
         }
       }
@@ -232,14 +363,22 @@ export default function Wizard({ allRecipes }: { allRecipes: Recipe[] }) {
 
       // Flavor notes matching
       if (preferences.flavorNotes.length > 0 && !preferences.flavorNotes.includes('any')) {
-        const coffeeFlavorLower = coffee.flavorProfile.map(f => f.toLowerCase());
-        const hasMatchingFlavor = preferences.flavorNotes.some(note => {
-          if (note === 'fruity') return coffeeFlavorLower.some(f => f.includes('fruit') || f.includes('berry') || f.includes('citrus'));
-          if (note === 'chocolatey') return coffeeFlavorLower.some(f => f.includes('chocolate') || f.includes('cocoa'));
-          if (note === 'nutty') return coffeeFlavorLower.some(f => f.includes('nut') || f.includes('caramel'));
-          if (note === 'floral') return coffeeFlavorLower.some(f => f.includes('floral') || f.includes('tea'));
-          if (note === 'earthy') return coffeeFlavorLower.some(f => f.includes('earth') || f.includes('spic'));
-          if (note === 'sweet') return coffeeFlavorLower.some(f => f.includes('sweet') || f.includes('smooth'));
+        const coffeeFlavorLower = coffee.flavorProfile.map((f) => f.toLowerCase());
+        const hasMatchingFlavor = preferences.flavorNotes.some((note) => {
+          if (note === 'fruity')
+            return coffeeFlavorLower.some(
+              (f) => f.includes('fruit') || f.includes('berry') || f.includes('citrus'),
+            );
+          if (note === 'chocolatey')
+            return coffeeFlavorLower.some((f) => f.includes('chocolate') || f.includes('cocoa'));
+          if (note === 'nutty')
+            return coffeeFlavorLower.some((f) => f.includes('nut') || f.includes('caramel'));
+          if (note === 'floral')
+            return coffeeFlavorLower.some((f) => f.includes('floral') || f.includes('tea'));
+          if (note === 'earthy')
+            return coffeeFlavorLower.some((f) => f.includes('earth') || f.includes('spic'));
+          if (note === 'sweet')
+            return coffeeFlavorLower.some((f) => f.includes('sweet') || f.includes('smooth'));
           return false;
         });
         if (!hasMatchingFlavor) return false;
@@ -250,19 +389,22 @@ export default function Wizard({ allRecipes }: { allRecipes: Recipe[] }) {
 
     // If no matches, return top recommendations based on experience
     if (filteredCoffees.length === 0) {
-      filteredCoffees = allCoffees.filter(c =>
-        preferences.experience === 'beginner'
-          ? c.roast === 'medium' && c.acidity !== 'high'
-          : true
+      filteredCoffees = allCoffees.filter((c) =>
+        preferences.experience === 'beginner' ? c.roast === 'medium' && c.acidity !== 'high' : true,
       );
     }
 
     // Filter recipes
-    let filteredRecipes = allRecipes.filter(recipe => {
+    let filteredRecipes = allRecipes.filter((recipe) => {
       // Time preference
       if (preferences.brewingTime === 'quick' && recipe.time.includes('hour')) return false;
       if (preferences.brewingTime === 'quick' && parseInt(recipe.time) > 3) return false;
-      if (preferences.brewingTime === 'patient' && parseInt(recipe.time) < 5 && !recipe.time.includes('hour')) return false;
+      if (
+        preferences.brewingTime === 'patient' &&
+        parseInt(recipe.time) < 5 &&
+        !recipe.time.includes('hour')
+      )
+        return false;
 
       // Difficulty based on experience
       if (preferences.experience === 'beginner' && recipe.difficulty === 'hard') return false;
@@ -279,11 +421,11 @@ export default function Wizard({ allRecipes }: { allRecipes: Recipe[] }) {
 
     // If no recipe matches, show beginner-friendly ones
     if (filteredRecipes.length === 0) {
-      filteredRecipes = allRecipes.filter(r => r.difficulty === 'easy');
+      filteredRecipes = allRecipes.filter((r) => r.difficulty === 'easy');
     }
 
     // Filter equipment
-    let filteredEquipment = allEquipment.filter(eq => {
+    let filteredEquipment = allEquipment.filter((eq) => {
       // Budget filter
       if (eq.priceRange !== preferences.budget && preferences.budget !== 'premium') {
         if (preferences.budget === 'budget' && eq.priceRange !== 'budget') return false;
@@ -297,38 +439,56 @@ export default function Wizard({ allRecipes }: { allRecipes: Recipe[] }) {
 
     // If no equipment matches, show beginner equipment
     if (filteredEquipment.length === 0) {
-      filteredEquipment = allEquipment.filter(eq => eq.difficulty === 'beginner');
+      filteredEquipment = allEquipment.filter((eq) => eq.difficulty === 'beginner');
     }
 
     // Generate tips based on preferences
     const tips: string[] = [];
 
     if (preferences.experience === 'beginner') {
-      tips.push('Start with pre-ground coffee if you don\'t have a grinder yet. Once you\'re comfortable, invest in a burr grinder for fresher taste.');
-      tips.push('Use a kitchen scale for consistent results. The ratio of coffee to water matters more than you think!');
+      tips.push(
+        "Start with pre-ground coffee if you don't have a grinder yet. Once you're comfortable, invest in a burr grinder for fresher taste.",
+      );
+      tips.push(
+        'Use a kitchen scale for consistent results. The ratio of coffee to water matters more than you think!',
+      );
     }
 
     if (preferences.intensity === 'strong') {
-      tips.push('Try a French press or AeroPress for bolder extraction. Use a slightly finer grind for more intensity.');
+      tips.push(
+        'Try a French press or AeroPress for bolder extraction. Use a slightly finer grind for more intensity.',
+      );
     } else if (preferences.intensity === 'mild') {
-      tips.push('Pour-over methods like the V60 produce cleaner, lighter cups. Try a coarser grind for less extraction.');
+      tips.push(
+        'Pour-over methods like the V60 produce cleaner, lighter cups. Try a coarser grind for less extraction.',
+      );
     }
 
     if (preferences.brewingTime === 'quick') {
-      tips.push('The AeroPress is your best friend for quick, quality coffee. It takes just 1-2 minutes from start to finish.');
+      tips.push(
+        'The AeroPress is your best friend for quick, quality coffee. It takes just 1-2 minutes from start to finish.',
+      );
     } else if (preferences.brewingTime === 'patient') {
-      tips.push('Cold brew is perfect for batch preparation. Make a concentrate on Sunday and enjoy all week!');
+      tips.push(
+        'Cold brew is perfect for batch preparation. Make a concentrate on Sunday and enjoy all week!',
+      );
     }
 
     if (preferences.flavorNotes.includes('fruity')) {
-      tips.push('Light roasts from Ethiopia and Kenya showcase the most fruity and floral notes. Try a pour-over to highlight these flavors.');
+      tips.push(
+        'Light roasts from Ethiopia and Kenya showcase the most fruity and floral notes. Try a pour-over to highlight these flavors.',
+      );
     }
 
     if (preferences.flavorNotes.includes('chocolatey')) {
-      tips.push('Brazilian and Guatemalan coffees are known for their chocolatey notes. A French press brings out the richness beautifully.');
+      tips.push(
+        'Brazilian and Guatemalan coffees are known for their chocolatey notes. A French press brings out the richness beautifully.',
+      );
     }
 
-    tips.push('Fresh beans make all the difference. Look for a roast date within the last 2-4 weeks.');
+    tips.push(
+      'Fresh beans make all the difference. Look for a roast date within the last 2-4 weeks.',
+    );
 
     return {
       coffees: filteredCoffees.slice(0, 3),
@@ -340,16 +500,22 @@ export default function Wizard({ allRecipes }: { allRecipes: Recipe[] }) {
 
   const savePreferences = useCallback(() => {
     if (typeof window !== 'undefined') {
-      localStorage.setItem('coffeeWizardPreferences', JSON.stringify(preferences));
-      alert('Preferences saved! We\'ll remember your taste.');
+      try {
+        localStorage.setItem('coffeeWizardPreferences', JSON.stringify(preferences));
+      } catch {
+        alert('Storage is unavailable on this device. Your results are still here.');
+        return;
+      }
+      alert('Preferences saved on this device.');
     }
   }, [preferences]);
 
   if (showResults) {
     return (
-      <div className="min-h-screen">
+      <main className="min-h-screen">
         <Hero
-          title="Your Brew Direction"
+          title="Your brew plan"
+          subject="cone"
           description="Personalized recommendations based on your preferences"
         />
         <div className="container mx-auto px-4 py-16 max-w-6xl">
@@ -363,114 +529,110 @@ export default function Wizard({ allRecipes }: { allRecipes: Recipe[] }) {
             onSavePreferences={savePreferences}
           />
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="min-h-screen">
+    <main className="min-h-screen">
       <Hero
-        title="Coffee Finder Wizard"
-        description="Answer a few questions to discover your perfect coffee match"
+        title="Coffee finder"
+        label="Your home setup"
+        subject="grinder"
+        description="Tell us about your routine, budget and tastes. We’ll suggest beans, equipment and a recipe to get you started."
       />
 
       <div className="container mx-auto px-4 py-16">
         <div className="max-w-2xl mx-auto">
-          <ProgressBar
-            current={currentStep + 1}
-            total={wizardSteps.length}
-            label="Question"
-          />
+          <ProgressBar current={currentStep + 1} total={wizardSteps.length} label="Question" />
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentStep}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.3 }}
-            >
-              <Card className="mt-8 hover-glow">
-                <CardHeader>
-                  <CardTitle className="text-2xl">{currentStepData.question}</CardTitle>
-                  {currentStepData.description && (
-                    <CardDescription className="text-base">
-                      {currentStepData.description}
-                    </CardDescription>
-                  )}
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  {currentStepData.options.map((option) => {
-                    const isSelected = currentStepData.type === 'multiple'
-                      ? multiSelectValues.includes(option.value)
-                      : preferences[currentStepData.id as keyof WizardPreferences] === option.value;
+          <div key={currentStep} aria-live="polite">
+            <Card className="mt-8 hover-glow">
+              <CardHeader>
+                <CardTitle className="text-2xl">{currentStepData.question}</CardTitle>
+                {currentStepData.description && (
+                  <CardDescription className="text-base">
+                    {currentStepData.description}
+                  </CardDescription>
+                )}
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {currentStepData.options.map((option) => {
+                  const isSelected =
+                    currentStepData.type === 'multiple' && multiSelectValues.includes(option.value);
 
-                    return (
-                      <Button
-                        key={option.id}
-                        onClick={() =>
-                          currentStepData.type === 'multiple'
-                            ? handleMultiSelect(option.value)
-                            : handleSingleSelect(option.value)
-                        }
-                        variant={isSelected ? 'default' : 'outline'}
-                        className="w-full whitespace-normal justify-start h-auto py-4 text-left transition-all"
-                      >
-                        <div className="flex items-center gap-3 w-full">
-                          {currentStepData.type === 'multiple' && (
-                            <div className={`w-5 h-5 border flex items-center justify-center flex-shrink-0 ${
-                              isSelected ? 'bg-primary-foreground border-primary-foreground' : 'border-current'
-                            }`}>
-                              {isSelected && <Check className="w-3 h-3 text-amber-600" />}
+                  return (
+                    <Button
+                      key={option.id}
+                      onClick={() =>
+                        currentStepData.type === 'multiple'
+                          ? handleMultiSelect(option.value)
+                          : handleSingleSelect(option.value)
+                      }
+                      variant={isSelected ? 'default' : 'outline'}
+                      aria-pressed={currentStepData.type === 'multiple' ? isSelected : undefined}
+                      className="w-full whitespace-normal justify-start h-auto py-4 text-left transition-all"
+                    >
+                      <div className="flex items-center gap-3 w-full">
+                        {currentStepData.type === 'multiple' && (
+                          <div
+                            className={`w-5 h-5 border flex items-center justify-center flex-shrink-0 ${
+                              isSelected
+                                ? 'bg-primary-foreground border-primary-foreground'
+                                : 'border-current'
+                            }`}
+                          >
+                            {isSelected && <Check className="w-3 h-3 text-amber-600" />}
+                          </div>
+                        )}
+                        <div className="flex-1">
+                          <div className="font-medium">{option.label}</div>
+                          {option.description && (
+                            <div
+                              className={`text-sm mt-1 ${isSelected ? 'text-primary-foreground' : 'text-muted-foreground'}`}
+                            >
+                              {option.description}
                             </div>
                           )}
-                          <div className="flex-1">
-                            <div className="font-medium">{option.label}</div>
-                            {option.description && (
-                              <div className={`text-sm mt-1 ${isSelected ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>
-                                {option.description}
-                              </div>
-                            )}
-                          </div>
                         </div>
-                      </Button>
-                    );
-                  })}
+                      </div>
+                    </Button>
+                  );
+                })}
 
-                  {/* Multi-select confirm button */}
-                  {currentStepData.type === 'multiple' && (
-                    <div className="pt-4 flex gap-3">
-                      <Button
-                        onClick={handleMultiSelectConfirm}
-                        disabled={multiSelectValues.length === 0}
-                        className="flex-1"
-                      >
-                        Continue
-                      </Button>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
+                {/* Multi-select confirm button */}
+                {currentStepData.type === 'multiple' && (
+                  <div className="pt-4 flex gap-3">
+                    <Button
+                      onClick={handleMultiSelectConfirm}
+                      disabled={multiSelectValues.length === 0}
+                      className="flex-1"
+                    >
+                      Continue
+                    </Button>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
 
-              {/* Navigation */}
-              <div className="mt-6 flex justify-between">
-                <Button
-                  variant="ghost"
-                  onClick={handleBack}
-                  disabled={currentStep === 0}
-                  className="gap-2"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                  Back
-                </Button>
-                <span className="text-sm text-muted-foreground self-center">
-                  {currentStep + 1} of {wizardSteps.length}
-                </span>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+            {/* Navigation */}
+            <div className="mt-6 flex justify-between">
+              <Button
+                variant="ghost"
+                onClick={handleBack}
+                disabled={currentStep === 0}
+                className="gap-2"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                Back
+              </Button>
+              <span className="text-sm text-muted-foreground self-center">
+                {currentStep + 1} of {wizardSteps.length}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

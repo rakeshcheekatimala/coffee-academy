@@ -1,19 +1,4 @@
 /* Shared by the field guide, catalogue and brew player. */
-:root {
-  --pine: #175942;
-  --on-pine: #fffdf1;
-  --book: Georgia, 'Times New Roman', serif;
-  --background: #fcf8ee;
-  --card: #fffdf7;
-  --ink-soft: #5f5c52;
-}
-.dark {
-  --pine: #a9dfb9;
-  --on-pine: #132b22;
-  --background: #131b18;
-  --card: #1a2721;
-  --ink-soft: #bcbfb5;
-}
 html {
   scroll-padding-top: 84px;
 }
@@ -291,7 +276,8 @@ html {
   gap: 10%;
   flex-wrap: wrap;
 }
-.brew-shell ul {
+.supplies ul,
+.brew-tips ul {
   list-style: disc;
   padding-left: 22px;
   margin-bottom: 13px;
