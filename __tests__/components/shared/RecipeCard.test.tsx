@@ -4,12 +4,13 @@ import { Recipe } from '@/lib/types';
 
 // Mock next/link
 jest.mock('next/link', () => {
-  return ({ children, href }: { children: React.ReactNode; href: string }) => {
+  return function MockLink({ children, href }: { children: React.ReactNode; href: string }) {
     return <a href={href}>{children}</a>;
   };
 });
 
 const mockRecipe: Recipe = {
+  coffeeAmount: "15 g", waterAmount: "250 g", waterTemp: "94°C", brewTime: "3 min",
   id: 'test-recipe',
   title: 'Test Recipe',
   description: 'Test description',

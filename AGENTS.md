@@ -1,0 +1,1 @@
+When shipping a Coffee Academy feature, use the project skill in [.agents/skills/coffee-release/SKILL.md](.agents/skills/coffee-release/SKILL.md). Extend the affected journeys and run the full release check before claiming readiness.

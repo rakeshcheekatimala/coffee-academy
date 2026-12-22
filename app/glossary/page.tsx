@@ -38,6 +38,7 @@ export default function GlossaryPage() {
           <div className="relative max-w-md">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
             <Input
+              aria-label="Search glossary"
               placeholder="Search terms..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -45,7 +46,7 @@ export default function GlossaryPage() {
             />
           </div>
           <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-            <SelectTrigger className="w-full md:w-[200px]">
+            <SelectTrigger aria-label="Glossary category" className="w-full md:w-[200px]">
               <SelectValue placeholder="All Categories" />
             </SelectTrigger>
             <SelectContent>
@@ -67,12 +68,12 @@ export default function GlossaryPage() {
         {/* Terms Grid */}
         {filteredTerms.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredTerms.map((term, index) => (
+            {filteredTerms.map((term) => (
               <motion.div
                 key={term.term}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
+                transition={{ duration: 0.18 }}
                 whileHover={{ y: -5, transition: { duration: 0.2 } }}
               >
                 <Card className="h-full hover-glow">

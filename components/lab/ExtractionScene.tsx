@@ -214,7 +214,7 @@ function SceneContents(props: ExtractionSceneProps) {
 
 export default function ExtractionScene(props: ExtractionSceneProps) {
   return (
-    <Canvas
+    <Canvas fallback={<p>3D unavailable. Adjust the controls to compare brews.</p>}
       camera={{ position: [0, 2.7, 5.4], fov: 42 }}
       dpr={[1, 2]}
       gl={{ antialias: true, alpha: false }}

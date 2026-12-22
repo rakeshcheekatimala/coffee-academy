@@ -40,9 +40,9 @@ export function FeaturedBrewCard({ featuredBrew, variant = 'full' }: FeaturedBre
           <CardHeader>
             <div className="flex items-center justify-between mb-2">
               <Badge className="bg-amber-100 text-amber-800">
-                Week of {new Date(featuredBrew.weekOf).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                From the archive
               </Badge>
-              <div className="flex items-center gap-1 text-amber-500">
+              <div className="flex items-center gap-1 text-[var(--pine)]">
                 <Star className="w-4 h-4 fill-amber-400" />
                 <span className="text-sm font-medium">Featured</span>
               </div>
@@ -62,10 +62,10 @@ export function FeaturedBrewCard({ featuredBrew, variant = 'full' }: FeaturedBre
             </div>
             <Button variant="ghost" size="sm" asChild className="w-full group-hover:bg-amber-50">
               <Link 
-                href="/brew-of-the-week"
-                onClick={() => trackCTAClick('View Details', 'featured_brew_compact', '/brew-of-the-week')}
+                href={`/recipes/${recipe.id}`}
+                onClick={() => trackCTAClick('Open recipe', 'featured_brew_compact', '/recipes/' + recipe.id)}
               >
-                View Details <ChevronRight className="w-4 h-4 ml-1" />
+                Open recipe <ChevronRight className="w-4 h-4 ml-1" />
               </Link>
             </Button>
           </CardContent>
@@ -85,18 +85,18 @@ export function FeaturedBrewCard({ featuredBrew, variant = 'full' }: FeaturedBre
         <div className="featured-brew-index" aria-hidden="true">01 / CURATION</div>
         <div>
           <div className="flex items-center gap-2 mb-4">
-            <Badge className="bg-amber-500/20 text-amber-200 border-amber-400/30">
+            <span className="inline-flex gap-2 items-center text-amber-100">
               <Star className="w-3 h-3 mr-1 fill-amber-300" />
               Brew of the Week
-            </Badge>
+            </span>
             <span className="featured-brew-date">
-              Week of {new Date(featuredBrew.weekOf).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+              From the archive
             </span>
           </div>
 
-          <h1>
+          <h2>
             {coffee.name}
-          </h1>
+          </h2>
 
           <p className="featured-brew-description">
             {coffee.description}
@@ -178,7 +178,7 @@ export function FeaturedBrewCard({ featuredBrew, variant = 'full' }: FeaturedBre
                       <span className="w-6 h-6 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-sm font-medium flex-shrink-0">
                         {index + 1}
                       </span>
-                      <span className="text-coffee-medium/80">{note}</span>
+                      <span className="text-[var(--ink-soft)]">{note}</span>
                     </li>
                   ))}
                 </ul>
@@ -224,13 +224,13 @@ export function FeaturedBrewCard({ featuredBrew, variant = 'full' }: FeaturedBre
                     {recipe.steps.map((step) => (
                       <li key={step.step} className="flex items-start gap-3">
                         <Badge variant="outline" className="mt-0.5">{step.step}</Badge>
-                        <span className="text-sm text-coffee-medium/80">{step.instruction}</span>
+                        <span className="text-sm text-[var(--ink-soft)]">{step.instruction}</span>
                       </li>
                     ))}
                   </ol>
                 </div>
 
-                <Button asChild className="w-full bg-amber-600 hover:bg-amber-500">
+                <Button asChild className="w-full bg-amber-900 text-white hover:bg-amber-950">
                   <Link 
                     href={`/recipes/${recipe.id}`}
                     onClick={() => trackRecipeClick(recipe.id, recipe.title, 'featured_brew')}
@@ -253,7 +253,7 @@ export function FeaturedBrewCard({ featuredBrew, variant = 'full' }: FeaturedBre
                 <CardTitle>The Story Behind This Coffee</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-coffee-medium/80 leading-relaxed">{story}</p>
+                <p className="text-[var(--ink-soft)] leading-relaxed">{story}</p>
               </CardContent>
             </Card>
           </motion.div>
@@ -279,7 +279,7 @@ export function FeaturedBrewCard({ featuredBrew, variant = 'full' }: FeaturedBre
                   {brewingTips.map((tip, index) => (
                     <li key={index} className="flex items-start gap-2 text-sm">
                       <span className="text-amber-500 mt-1">•</span>
-                      <span className="text-coffee-medium/80">{tip}</span>
+                      <span className="text-[var(--ink-soft)]">{tip}</span>
                     </li>
                   ))}
                 </ul>
@@ -342,8 +342,8 @@ export function FeaturedBrewCard({ featuredBrew, variant = 'full' }: FeaturedBre
             <Card className="featured-sidebar-cta">
               <CardContent className="py-6 text-center">
                 <h4 className="font-bold mb-2">Ready to Try It?</h4>
-                <p className="text-muted-foreground text-sm mb-4">
-                  Find this coffee at your local specialty roaster
+                <p className="text-inherit text-sm mb-4">
+                  Ask a nearby roaster for coffee with similar tasting notes.
                 </p>
                 <Button asChild variant="secondary" className="w-full">
                   <Link 

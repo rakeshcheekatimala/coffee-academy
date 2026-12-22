@@ -109,7 +109,7 @@ export default function ExplorePage() {
               How to Find Good Cafés
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Not all coffee shops are created equal. Here's what to look for when seeking out quality coffee.
+              Not all coffee shops are created equal. Here’s what to look for when seeking out quality coffee.
             </p>
           </motion.div>
 
@@ -152,7 +152,7 @@ export default function ExplorePage() {
               Common Menu Items Explained
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Understanding what's on the menu helps you order exactly what you want.
+              Understanding what’s on the menu helps you order exactly what you want.
             </p>
           </motion.div>
 
@@ -193,7 +193,7 @@ export default function ExplorePage() {
               Understanding Coffee Terms
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              When you see these terms on a menu or bag, here's what they mean.
+              When you see these terms on a menu or bag, here’s what they mean.
             </p>
           </motion.div>
 
@@ -239,7 +239,7 @@ export default function ExplorePage() {
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="text-coffee-gold font-bold mt-1">•</span>
-                    <span><strong>Try something new:</strong> Don't always order the same thing. Ask for recommendations based on your preferences.</span>
+                    <span><strong>Try something new:</strong> Don’t always order the same thing. Ask for recommendations based on your preferences.</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="text-coffee-gold font-bold mt-1">•</span>

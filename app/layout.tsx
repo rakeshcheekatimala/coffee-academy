@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
+import "./brew.css";
 import { Navigation } from "@/components/shared/Navigation";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 
