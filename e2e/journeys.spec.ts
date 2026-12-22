@@ -49,8 +49,12 @@ test('guided brew, sound mixer, clock, focus and restart', async ({ page }) => {
   await expect(page.getByRole('slider')).toHaveCount(5);
   await page.getByLabel('Ocean waves').press('ArrowRight');
   await page.locator('.ambience summary').click();
-  await page.getByText('Play sounds').click();
-  await page.getByText('Stop sounds').click();
+  const playback = page.locator('.ambience .listen');
+  await expect(playback).toHaveAccessibleName('Play sounds');
+  await playback.click();
+  await expect(playback).toHaveAccessibleName('Stop sounds');
+  await playback.click();
+  await expect(playback).toHaveAccessibleName('Play sounds');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.locator('.brew-list a').nth(3).click();
@@ -184,4 +188,69 @@ test('learning entry points and chapter navigation', async ({ page, isMobile }) 
   await page.goto('/levels/6');
   await page.getByText('Pick a brew →').click();
   await expect(page.locator('h1')).toHaveText('Pick your brew');
+});
+
+test('audio is opt-in, emits a signal and closes on navigation', async ({ page }) => {
+  await page.addInitScript(() => {
+    const contexts: AudioContext[] = [];
+    let analyser: AnalyserNode | undefined;
+    class ObservedAudio extends AudioContext {
+      constructor() {
+        super();
+        contexts.push(this);
+      }
+      createGain() {
+        const gain = super.createGain();
+        if (!analyser) {
+          analyser = this.createAnalyser();
+          gain.connect(analyser);
+        }
+        return gain;
+      }
+    }
+    Object.assign(window, {
+      AudioContext: ObservedAudio,
+      audioState: () => contexts.map((ctx) => ctx.state),
+      audible: () => {
+        if (!analyser) return false;
+        const values = new Float32Array(analyser.fftSize);
+        analyser.getFloatTimeDomainData(values);
+        return values.some((v) => Math.abs(v) > 0.0001);
+      },
+    });
+  });
+  const states = () => page.evaluate(() => Reflect.get(window, 'audioState')());
+  await page.goto('/recipes/kopi');
+  expect(await states()).toEqual([]);
+  await page.getByText('Play sounds').click();
+  await expect.poll(() => page.evaluate(() => Reflect.get(window, 'audible')())).toBe(true);
+  await page.getByText('All recipes', { exact: true }).click();
+  await expect.poll(states).toEqual(['closed']);
+});
+
+test('stalled audio startup releases the context and allows a fresh attempt', async ({ page }) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    // Reproduce an output device that never finishes starting, once.
+    const resume = AudioContext.prototype.resume;
+    AudioContext.prototype.resume = function () {
+      AudioContext.prototype.resume = resume;
+      Object.assign(window, { stalledAudio: this });
+      return new Promise<void>(() => {});
+    };
+  });
+  await page.goto('/recipes/glass-pour-over');
+  const play = page.getByRole('button', { name: 'Play sounds' });
+  await play.click();
+  await page.waitForFunction(() => Reflect.has(window, 'stalledAudio'));
+  await page.clock.fastForward(8500);
+  await expect(page.getByRole('alert').filter({ hasText: 'Audio unavailable' })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => Reflect.get(window, 'stalledAudio').state)).toBe('closed');
+  await expect(play).toBeEnabled();
+  await page.getByText('Next step').click();
+  await expect(page.locator('.instruction h2')).toHaveText('Grind the beans');
+  await play.click();
+  await page.getByRole('button', { name: 'Stop sounds' }).click();
+  await expect(play).toBeEnabled();
+  await expect(page.getByText(/Audio unavailable/)).toHaveCount(0);
 });

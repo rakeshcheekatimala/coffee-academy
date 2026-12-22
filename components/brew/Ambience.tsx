@@ -80,7 +80,7 @@ export function Ambience() {
         </fieldset>
       </details>
       {status === 'error' && (
-        <span role="alert">Audio unavailable. Try enabling sound in this browser.</span>
+        <span role="alert">Audio unavailable. Check your audio output and try again.</span>
       )}
     </div>
   );

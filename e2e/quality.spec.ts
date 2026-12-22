@@ -259,44 +259,6 @@ test('accessibility across academy sections', async ({ page }) => {
   }
 });
 
-test('audio is opt-in, emits a signal and closes on navigation', async ({ page }) => {
-  await page.addInitScript(() => {
-    const contexts: AudioContext[] = [];
-    let analyser: AnalyserNode | undefined;
-    class ObservedAudio extends AudioContext {
-      constructor() {
-        super();
-        contexts.push(this);
-      }
-      createGain() {
-        const gain = super.createGain();
-        if (!analyser) {
-          analyser = this.createAnalyser();
-          gain.connect(analyser);
-        }
-        return gain;
-      }
-    }
-    Object.assign(window, {
-      AudioContext: ObservedAudio,
-      audioState: () => contexts.map((ctx) => ctx.state),
-      audible: () => {
-        if (!analyser) return false;
-        const values = new Float32Array(analyser.fftSize);
-        analyser.getFloatTimeDomainData(values);
-        return values.some((v) => Math.abs(v) > 0.0001);
-      },
-    });
-  });
-  const states = () => page.evaluate(() => Reflect.get(window, 'audioState')());
-  await page.goto('/recipes/kopi');
-  expect(await states()).toEqual([]);
-  await page.getByText('Play sounds').click();
-  await expect.poll(() => page.evaluate(() => Reflect.get(window, 'audible')())).toBe(true);
-  await page.getByText('All recipes', { exact: true }).click();
-  await expect.poll(states).toEqual(['closed']);
-});
-
 test('dark theme reflows at 320px, lessons survive blocked storage and WebGL is optional', async ({
   page,
 }) => {

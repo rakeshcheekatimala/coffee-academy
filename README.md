@@ -50,6 +50,10 @@ Use Node 24. Run `npm ci`, then `npx playwright install --with-deps chromium fir
 
 Recipe details are statically generated. Search, filters and pagination run on the server with six cards per result page. The small wizard and weekly picks get selected records only. Keep the recipe registry out of client imports. Total build work and server search still grow with catalog size. Benchmark those separately before moving to an indexed store. Keep first-screen imagery sized and loaded promptly. Use lazy loading and reserve dimensions for later images. The forest is original artwork. All five sound layers are synthesized locally on request and are disposed when the guide unmounts. The region hint uses time zone and locale in the browser. It is a suggestion, with no GPS or IP lookup. The eight regional menus are editorial picks, not survey rankings.
 
+### Headless Linux audio
+
+Firefox needs an audio output to run the sound mixer. On a headless Ubuntu runner, install `pulseaudio` and `pulseaudio-utils` after installing the Playwright dependencies. Start PulseAudio as the test user and select a virtual output as shown in [the verification workflow](.github/workflows/verify.yml). The virtual output discards sound after the browser processes it. The tests still require real playback, a nonzero signal and cleanup on navigation.
+
 ### Release evidence
 
 The command audits dependencies (high and critical block), lints, runs Jest, builds the Cloudflare package, type-checks and exercises the production Next.js standalone server on loopback port 3107. The browser projects cover Chromium, Firefox, WebKit and two mobile emulations. The Chromium inventory traverses recipe steps, levels and articles. Automated accessibility checks use axe. The desktop Chromium performance checks measure the home page, Lab, Glossary, course index, first chapter, Field Notes index, catalogue and every recipe after loading. The limits are under 245 KiB of encoded JavaScript, 450 KiB of encoded resources, 2.5 seconds for largest contentful paint and 0.1 for layout shift. Browser cache reuse and local networking affect these laboratory figures.

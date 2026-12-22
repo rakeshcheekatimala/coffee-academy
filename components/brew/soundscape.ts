@@ -102,17 +102,35 @@ export function createSoundscape() {
     }
   }
   let interval: number | undefined;
+  let closed = false;
   return {
     mix,
     async play() {
-      await ctx.resume();
-      if (ctx.state !== 'running') throw Error('Audio unavailable');
+      // Without an output device Firefox can leave resume() pending indefinitely.
+      let timeout: number | undefined;
+      try {
+        await Promise.race([
+          ctx.resume(),
+          new Promise<never>((_, reject) => {
+            timeout = window.setTimeout(() => reject(Error('Audio startup timed out')), 8000);
+          }),
+        ]);
+      } finally {
+        window.clearTimeout(timeout);
+      }
+      if (closed || ctx.state !== 'running') throw Error('Audio unavailable');
       schedule();
       interval = window.setInterval(schedule, 200);
       master.gain.setTargetAtTime(0.48, ctx.currentTime, 0.18);
     },
     close() {
+      if (closed) return;
+      closed = true;
       window.clearInterval(interval);
+      if (ctx.state !== 'running') {
+        void ctx.close();
+        return;
+      }
       master.gain.setTargetAtTime(0, ctx.currentTime, 0.025);
       window.setTimeout(() => void ctx.close(), 150);
     },
